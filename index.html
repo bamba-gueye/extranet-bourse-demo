@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Extranet Bourses — Démonstration de refonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f0; --surface:#ffffff; --surface2:#f4f8f5; --ink:#14231b; --muted:#5a6d61;
+  --line:#d8e3da; --green:#006b3f; --green2:#00853f; --green-soft:#e2f2e7;
+  --gold:#c99a12; --gold-soft:#fdf3d3; --red:#c0272d; --red-soft:#fdecec;
+  --blue:#1d4e89; --blue-soft:#e6eef8;
+  --shadow:0 18px 45px rgba(10,45,28,.13); --shadow-sm:0 4px 16px rgba(10,45,28,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1510; --surface:#15211a; --surface2:#1a2a20; --ink:#eaf3ed; --muted:#a7bbae;
+    --line:#2a3d30; --green:#2fbf71; --green2:#35d07f; --green-soft:#173527;
+    --gold:#e8c34a; --gold-soft:#332b10; --red:#ff8a8a; --red-soft:#3a1d1d;
+    --blue:#8db8e8; --blue-soft:#1c2f47;
+    --shadow:0 18px 45px rgba(0,0,0,.45); --shadow-sm:0 4px 16px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* Bandeau démo */
+.demo-banner{position:sticky;top:0;z-index:60;background:#14231b;color:#ffe98a;text-align:center;
+  font-weight:700;font-size:.86rem;letter-spacing:.02em;padding:9px 14px}
+.demo-banner span{color:#fff;font-weight:500}
+
+/* En-tête institutionnel (maquette) */
+.masthead{background:var(--surface);border-bottom:1px solid var(--line)}
+.masthead-in{display:flex;align-items:center;gap:14px;padding:14px 0}
+.crest{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,var(--green2),var(--green));
+  display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}
+.masthead .rep{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.masthead .ministry{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.12rem}
+.masthead .service{font-size:.88rem;color:var(--muted)}
+.masthead .spacer{flex:1}
+.secure-pill{display:inline-flex;align-items:center;gap:7px;background:var(--green-soft);color:var(--green);
+  font-weight:700;font-size:.8rem;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.tricolore{height:5px;background:linear-gradient(90deg,#00853f 0 33.3%,#f5d90a 33.3% 66.6%,#e31b23 66.6% 100%)}
+@media(max-width:640px){
+  .masthead-in{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:13px;row-gap:10px;align-items:center}
+  .masthead .spacer{display:none}
+  .secure-pill{grid-column:2;justify-self:start}
+  .crest{width:46px;height:46px}
+}
+
+/* Hero + connexion */
+.hero{padding:38px 0 8px;display:grid;gap:28px}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;align-items:start;padding-top:52px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;color:var(--green);
+  background:var(--green-soft);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3rem);font-weight:800;margin:16px 0 12px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lede{font-size:1.06rem;color:var(--muted);max-width:34rem;margin:0 0 22px}
+.hero-points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.hero-points li{display:flex;gap:12px;align-items:flex-start}
+.hero-points .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--surface);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--green)}
+.hero-points b{display:block}
+.hero-points span{color:var(--muted);font-size:.93rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.login-card{box-shadow:var(--shadow);padding:26px 24px}
+.login-card h2{font-size:1.3rem;font-weight:800}
+.login-card .sub{color:var(--muted);font-size:.93rem;margin:6px 0 20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--muted);font-size:.83rem}
+.input-row{position:relative}
+.input-row input{width:100%;padding:13px 46px 13px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface2);color:var(--ink);min-height:50px}
+.input-row input:focus{border-color:var(--green2);outline:none;box-shadow:0 0 0 3px var(--green-soft)}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);
+  width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:12px;
+  font-weight:700;padding:13px 20px;text-decoration:none;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--green);color:#fff;width:100%}
+@media(prefers-color-scheme:dark){.btn-primary{color:#08130c}}
+.btn-primary:hover{background:var(--green2)}
+.btn-gold{background:#f5d90a;color:#231d00;width:100%}
+.btn-gold:hover{background:#ffe23d}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--green2)}
+.btn-sm{padding:9px 15px;min-height:42px;font-size:.92rem}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.login-note{display:flex;gap:9px;margin-top:18px;font-size:.85rem;color:var(--muted)}
+.login-note svg{flex:0 0 auto;margin-top:2px;color:var(--green)}
+.error{display:none;background:var(--red-soft);color:var(--red);border-radius:10px;padding:11px 14px;
+  font-size:.9rem;font-weight:600;margin-bottom:14px}
+.error.show{display:block}
+.forgot{display:block;text-align:center;margin-top:14px;color:var(--green);font-weight:600;font-size:.92rem;
+  padding:8px;background:none;border:none;width:100%}
+
+/* Code de vérification */
+.code-boxes{display:flex;gap:9px;justify-content:space-between;margin:6px 0 4px}
+.code-boxes input{width:100%;aspect-ratio:.82;text-align:center;font-size:1.45rem;font-weight:800;
+  border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);min-height:56px}
+.code-boxes input:focus{border-color:var(--green2);outline:none;box-shadow:0 0 0 3px var(--green-soft)}
+.demo-code{background:var(--gold-soft);border:1px dashed var(--gold);border-radius:12px;padding:12px 15px;
+  font-size:.92rem;margin:14px 0}
+.demo-code b{font-family:"Archivo",sans-serif;letter-spacing:.18em;font-size:1.05rem}
+.hidden{display:none!important}
+
+/* Comparaison */
+section.block{padding:44px 0 6px}
+.section-head{max-width:42rem;margin-bottom:22px}
+.section-head h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;margin-bottom:8px}
+.section-head p{color:var(--muted);margin:0}
+.compare{display:grid;gap:16px}
+@media(min-width:820px){.compare{grid-template-columns:1fr 1fr}}
+.compare .col{padding:24px}
+.compare .col.old{opacity:.96}
+.compare h3{display:flex;align-items:center;gap:10px;font-size:1.08rem;margin-bottom:16px}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tag-old{background:var(--red-soft);color:var(--red)}
+.tag-new{background:var(--green-soft);color:var(--green)}
+.compare ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.compare li{display:flex;gap:11px;align-items:flex-start;font-size:.96rem}
+.compare li svg{flex:0 0 auto;margin-top:2px}
+.compare .old li svg{color:var(--red)}
+.compare .new li svg{color:var(--green)}
+.compare li b{display:block}
+.compare li span{color:var(--muted);font-size:.9rem}
+.url-demo{font-family:ui-monospace,Menlo,monospace;font-size:.86rem;background:var(--surface2);
+  border:1px solid var(--line);border-radius:9px;padding:3px 9px;display:inline-block;margin-top:4px;word-break:break-all}
+
+/* Tableau de bord */
+.dash-head{padding:30px 0 4px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.dash-head h1{font-size:clamp(1.55rem,4.4vw,2.2rem);font-weight:800}
+.dash-head p{color:var(--muted);margin:6px 0 0}
+.session-note{display:inline-flex;gap:8px;align-items:center;background:var(--green-soft);color:var(--green);
+  font-weight:700;font-size:.83rem;padding:8px 13px;border-radius:999px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 4px}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
+  font-weight:700;padding:10px 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+@media(max-width:520px){.tab{padding:9px 13px;font-size:.93rem}}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.tab[aria-selected="true"]{color:#08130c}}
+.panel{padding:20px 0 8px}
+.panel[hidden]{display:none}
+
+.kpis{display:grid;gap:14px}
+@media(min-width:760px){.kpis{grid-template-columns:1.25fr 1fr 1fr}}
+.kpi{padding:22px}
+.kpi .label{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .big{font-family:"Archivo",sans-serif;font-size:2rem;font-weight:800;margin:6px 0 2px}
+.kpi .big small{font-size:1rem;font-weight:700;color:var(--muted)}
+.kpi .detail{color:var(--muted);font-size:.92rem}
+.kpi.hero-kpi{background:linear-gradient(140deg,var(--green),#004d2c);color:#fff;border:none}
+.kpi.hero-kpi .label,.kpi.hero-kpi .detail,.kpi.hero-kpi .big small{color:#cdeeda}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.84rem;padding:5px 12px;border-radius:999px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status-ok{background:var(--green-soft);color:var(--green)}
+.kpi.hero-kpi .status-ok{background:rgba(255,255,255,.18);color:#fff}
+.status-wait{background:var(--gold-soft);color:var(--gold)}
+
+.grid2{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){.grid2{grid-template-columns:1.35fr .9fr}}
+.box{padding:22px}
+.box h3{font-size:1.08rem;font-weight:800;margin-bottom:4px}
+.box .box-sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;background:none;border:none;padding:0;color:var(--muted)}
+.bar{width:min(44px,100%);border-radius:9px 9px 4px 4px;background:var(--green2);transition:height .5s ease;min-height:6px}
+.bar.expected{background:repeating-linear-gradient(45deg,var(--gold) 0 6px,transparent 6px 12px);border:1.5px dashed var(--gold)}
+.bar-col[aria-pressed="true"] .bar{box-shadow:0 0 0 3px var(--gold-soft),0 0 0 5px var(--gold)}
+.bar-col .m{font-size:.8rem;font-weight:700}
+.chart-detail{margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:.93rem}
+
+.pay-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pay{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:15px 17px}
+.pay .month{flex:0 0 auto;width:52px;height:52px;border-radius:13px;background:var(--green-soft);color:var(--green);
+  display:grid;place-items:center;text-align:center;font-family:"Archivo",sans-serif;font-weight:800;line-height:1.05;font-size:.82rem}
+.pay .month small{display:block;font-size:.68rem;font-weight:600;color:var(--muted)}
+.pay.wait .month{background:var(--gold-soft);color:var(--gold)}
+.pay .info{flex:1;min-width:0}
+.pay .info b{display:block}
+.pay .info span{color:var(--muted);font-size:.88rem}
+.pay .amount{text-align:right;flex:0 0 auto}
+.pay .amount b{font-family:"Archivo",sans-serif;font-size:1.05rem;display:block;white-space:nowrap}
+.pay .amount span{color:var(--muted);font-size:.83rem}
+@media(max-width:520px){
+  .pay{gap:11px;padding:14px}
+  .pay .month{width:46px;height:46px}
+  .pay .amount b{font-size:.94rem}
+  .pay .info b{font-size:.96rem}
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;
+  padding:8px 16px;border-radius:999px;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.dl{display:grid;gap:0;margin:0}
+.dl>div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dl>div:last-child{border-bottom:none}
+.dl dt{color:var(--muted);font-size:.92rem}
+.dl dd{margin:0;font-weight:700;text-align:right}
+@media(max-width:520px){.dl>div{flex-direction:column;gap:2px}.dl dd{text-align:left}}
+
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 22px 38px}
+.timeline li:last-child{padding-bottom:2px}
+.timeline .dot{position:absolute;left:2px;top:4px;width:16px;height:16px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--green2)}
+.timeline li.current .dot{background:var(--gold);border-color:var(--gold)}
+.timeline b{display:block}
+.timeline span{color:var(--muted);font-size:.91rem}
+
+.iban{font-family:ui-monospace,Menlo,monospace;font-size:clamp(.95rem,3.6vw,1.2rem);font-weight:700;
+  letter-spacing:.04em;background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+  padding:16px;text-align:center;word-break:break-all}
+.notice{display:flex;gap:11px;border-radius:14px;padding:15px 17px;font-size:.93rem;margin-top:14px}
+.notice svg{flex:0 0 auto;margin-top:2px}
+.notice-blue{background:var(--blue-soft);color:var(--ink)}
+.notice-blue svg{color:var(--blue)}
+.notice-green{background:var(--green-soft)}
+.notice-green svg{color:var(--green)}
+.switch-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.switch-row:last-child{border-bottom:none}
+.switch-row .txt{flex:1}
+.switch-row b{display:block}
+.switch-row span{color:var(--muted);font-size:.89rem}
+.switch{position:relative;flex:0 0 auto;width:54px;height:44px;background:none;border:none;padding:0}
+.switch::before{content:"";position:absolute;inset:7px 0;background:var(--line);border-radius:999px;transition:background .15s}
+.switch::after{content:"";position:absolute;top:10px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .15s}
+.switch[aria-checked="true"]::before{background:var(--green2)}
+.switch[aria-checked="true"]::after{left:27px}
+
+footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface)}
+.footer-in{padding:26px 0 34px;display:grid;gap:10px;color:var(--muted);font-size:.9rem}
+@media(min-width:760px){.footer-in{grid-template-columns:1fr auto;align-items:center}}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:#14231b;color:#fff;font-weight:600;padding:13px 20px;border-radius:13px;
+  box-shadow:var(--shadow);z-index:80;transition:transform .25s ease;width:max-content;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="demo-banner" role="note">Démonstration — données fictives <span>· maquette de refonte, aucun service réel n’est contacté</span></div>
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <div class="crest" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+    </div>
+    <div>
+      <div class="rep">République du Sénégal</div>
+      <div class="ministry">Ministère de l’Éducation</div>
+      <div class="service">Direction des Bourses — Espace étudiant</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="secure-pill">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Connexion chiffrée HTTPS
+    </span>
+  </div>
+  <div class="tricolore" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ VUE CONNEXION ============ -->
+  <div id="view-login">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Proposition de refonte de l’extranet étudiant</span>
+        <h1>Votre bourse, suivie <em>en toute clarté</em> — et en sécurité.</h1>
+        <p class="lede">L’extranet actuel s’ouvre avec un simple numéro d’étudiant et une date de naissance, sans chiffrement. Voici à quoi ressemblerait un espace moderne : authentification renforcée, statut de paiement explicite et lecture facile sur téléphone.</p>
+        <ul class="hero-points">
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><b>Mot de passe personnel + double vérification</b><span>Plus d’accès devinable : chaque étudiant protège son compte.</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>Statut de chaque versement</b><span>Payé, en traitement ou attendu : fini les doutes chaque début de mois.</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+            <div><b>Pensé pour le téléphone</b><span>La plupart des boursiers consultent leur fiche depuis un mobile.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card login-card" aria-labelledby="login-title">
+        <!-- Étape 1 -->
+        <div id="step-credentials">
+          <h2 id="login-title">Se connecter à mon espace</h2>
+          <p class="sub">Numéro d’étudiant et mot de passe personnel, puis un code de vérification.</p>
+          <div class="error" id="login-error" role="alert"></div>
+          <form id="form-credentials" novalidate>
+            <div class="field">
+              <label for="student-id">Numéro d’étudiant</label>
+              <div class="input-row">
+                <input id="student-id" name="student-id" autocomplete="username" value="SN-2026-0847" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="password">Mot de passe <span class="hint">(personnel, jamais votre date de naissance)</span></label>
+              <div class="input-row">
+                <input id="password" name="password" type="password" autocomplete="current-password" value="motdepasse-demo" />
+                <button type="button" class="eye" id="toggle-password" aria-label="Afficher le mot de passe">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Continuer
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <button class="forgot" type="button" id="forgot-btn">Mot de passe oublié ? Réinitialisation par e-mail vérifié</button>
+          <div class="or">ou, sans identifiant</div>
+          <button class="btn btn-gold" type="button" id="enter-demo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4v16l14-8L5 4Z"/></svg>
+            Entrer dans la démo
+          </button>
+          <p class="login-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Session chiffrée en HTTPS, déconnexion automatique après inactivité, tentatives de connexion limitées et journalisées.</span>
+          </p>
+        </div>
+
+        <!-- Étape 2 : code -->
+        <div id="step-code" class="hidden">
+          <h2>Vérification en deux étapes</h2>
+          <p class="sub">Un code à 6 chiffres vient d’être envoyé au numéro se terminant par <b>•• 47</b> (simulation).</p>
+          <div class="error" id="code-error" role="alert"></div>
+          <form id="form-code" novalidate>
+            <div class="field">
+              <label id="code-label">Code de vérification</label>
+              <div class="code-boxes" role="group" aria-labelledby="code-label">
+                <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Chiffre 1">
+                <input inputmode="numeric" maxlength="1" aria-label="Chiffre 2">
+                <input inputmode="numeric" maxlength="1" aria-label="Chiffre 3">
+                <input inputmode="numeric" maxlength="1" aria-label="Chiffre 4">
+                <input inputmode="numeric" maxlength="1" aria-label="Chiffre 5">
+                <input inputmode="numeric" maxlength="1" aria-label="Chiffre 6">
+              </div>
+            </div>
+            <div class="demo-code">Pour la démonstration, le code fictif est&nbsp;: <b>4 8 2 9 1 3</b></div>
+            <button class="btn btn-primary" type="submit">Vérifier et ouvrir mon espace</button>
+          </form>
+          <button class="forgot" type="button" id="back-btn">← Revenir à l’étape précédente</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparaison -->
+    <section class="block" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">Ce que la refonte corrige</h2>
+        <p>Le service rendu aux boursiers reste le même — fiche, cursus, paiements. C’est l’accès et la lisibilité qui changent.</p>
+      </div>
+      <div class="compare">
+        <div class="card col old">
+          <h3>Aujourd’hui <span class="tag tag-old">Site actuel</span></h3>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <div><b>Connexion non chiffrée (HTTP)</b><span>Adresse en IP brute, navigateur qui affiche « Non sécurisé ».</span><br><span class="url-demo">http://90.115.•••.•••/extranet/…</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <div><b>Accès devinable</b><span>Numéro d’étudiant + date de naissance suffisent à ouvrir une fiche.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <div><b>Coordonnées bancaires exposées</b><span>L’onglet R.I.B s’affiche en clair, sans trace de consultation.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <div><b>Aucun suivi clair</b><span>Pas de statut de versement, pas de notification : l’étudiant devine.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <div><b>Illisible sur téléphone</b><span>Tableau large à faire défiler horizontalement, texte minuscule.</span></div></li>
+          </ul>
+        </div>
+        <div class="card col new">
+          <h3>Avec la refonte <span class="tag tag-new">Cette démo</span></h3>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              <div><b>HTTPS de bout en bout</b><span>Nom de domaine officiel, certificat valide, données chiffrées en transit.</span><br><span class="url-demo">https://bourses.education.gouv.sn</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              <div><b>Mot de passe + double vérification</b><span>Code envoyé au téléphone ou à l’e-mail, verrouillage après échecs répétés.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              <div><b>RIB masqué et journalisé</b><span>Affichage partiel par défaut, révélation temporaire et tracée.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              <div><b>Statut explicite + notifications</b><span>Chaque versement est daté ; e-mail ou SMS dès le traitement.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              <div><b>Conçu mobile d’abord</b><span>Cartes lisibles, grands boutons, accessible au clavier et aux lecteurs d’écran.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ VUE TABLEAU DE BORD ============ -->
+  <div id="view-app" class="hidden">
+    <div class="dash-head">
+      <div>
+        <h1>Bonjour, Awa Fall</h1>
+        <p>Étudiante fictive n° SN-2026-0847 · Licence Informatique, Lyon (France) · Année 2026/2027</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="session-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Session sécurisée
+        </span>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Se déconnecter</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sections de mon espace">
+      <button class="tab" role="tab" id="tab-apercu" aria-controls="panel-apercu" aria-selected="true">Aperçu</button>
+      <button class="tab" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="false" tabindex="-1">Général</button>
+      <button class="tab" role="tab" id="tab-paiements" aria-controls="panel-paiements" aria-selected="false" tabindex="-1">Paiements</button>
+      <button class="tab" role="tab" id="tab-cursus" aria-controls="panel-cursus" aria-selected="false" tabindex="-1">Cursus</button>
+      <button class="tab" role="tab" id="tab-rib" aria-controls="panel-rib" aria-selected="false" tabindex="-1">RIB</button>
+    </div>
+
+    <!-- Aperçu -->
+    <section class="panel" id="panel-apercu" role="tabpanel" aria-labelledby="tab-apercu">
+      <div class="kpis">
+        <div class="card kpi hero-kpi">
+          <div class="label">Allocation mensuelle</div>
+          <div class="big">150 000 <small>FCFA · soit 228,67 €</small></div>
+          <div class="detail">Aide zone EUR · versée par virement bancaire</div>
+          <p style="margin:14px 0 0"><span class="status status-ok">Allocation active</span></p>
+        </div>
+        <div class="card kpi">
+          <div class="label">Prochain versement attendu</div>
+          <div class="big" style="font-size:1.45rem">Janvier 2027</div>
+          <div class="detail">Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifiée dès l’émission.</div>
+          <p style="margin:12px 0 0"><span class="status status-wait">En attente de traitement</span></p>
+        </div>
+        <div class="card kpi">
+          <div class="label">Période d’attribution</div>
+          <div class="big" style="font-size:1.45rem">2025 → 2028</div>
+          <div class="detail">Du 1<sup>er</sup> octobre 2025 au 31 juillet 2028, sous réserve de réussite et de justificatifs annuels.</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card box">
+          <h3>Versements de l’année 2026/2027</h3>
+          <p class="box-sub">Touchez une barre pour le détail. La barre hachurée est le versement attendu.</p>
+          <div class="chart" id="chart" role="group" aria-label="Graphique des versements mensuels"></div>
+          <div class="chart-detail" id="chart-detail" aria-live="polite"></div>
+        </div>
+        <div class="card box">
+          <h3>Derniers versements</h3>
+          <p class="box-sub">Les trois mouvements les plus récents.</p>
+          <ul class="pay-list" id="recent-pays"></ul>
+          <button class="btn btn-ghost btn-sm" type="button" data-goto="paiements" style="margin-top:16px">Voir tout l’historique</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Général -->
+    <section class="panel" id="panel-general" role="tabpanel" aria-labelledby="tab-general" hidden>
+      <div class="grid2" style="margin-top:0">
+        <div class="card box">
+          <h3>Mon identité (fictive)</h3>
+          <p class="box-sub">Ces informations sont celles transmises lors de l’attribution.</p>
+          <dl class="dl">
+            <div><dt>Nom et prénoms</dt><dd>FALL Awa</dd></div>
+            <div><dt>Numéro d’étudiant</dt><dd>SN-2026-0847</dd></div>
+            <div><dt>Année de naissance</dt><dd>2004, à Thiès (Sénégal)</dd></div>
+            <div><dt>Pays et ville d’études</dt><dd>France — Lyon</dd></div>
+            <div><dt>Établissement</dt><dd>Université (fictive) — Licence Informatique</dd></div>
+            <div><dt>Budget</dt><dd>Ministère de l’Éducation</dd></div>
+          </dl>
+        </div>
+        <div class="card box">
+          <h3>Mon allocation</h3>
+          <p class="box-sub">Décision fictive n° 00000 MES/DB du 15 juillet 2025.</p>
+          <dl class="dl">
+            <div><dt>Type d’allocation</dt><dd>Aide EUR + USA + CAN + Asie</dd></div>
+            <div><dt>Montant mensuel</dt><dd>150 000 FCFA (228,67 €)</dd></div>
+            <div><dt>État</dt><dd><span class="status status-ok">Active</span></dd></div>
+            <div><dt>Début / fin</dt><dd>01/10/2025 → 31/07/2028</dd></div>
+            <div><dt>Dernier traitement</dt><dd>8 décembre 2026</dd></div>
+            <div><dt>Mode de paiement</dt><dd>Virement — France</dd></div>
+          </dl>
+          <button class="btn btn-primary btn-sm" type="button" id="download-attestation" style="width:auto;margin-top:18px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            Télécharger une attestation (démo)
+          </button>
+        </div>
+      </div>
+      <div class="card box" style="margin-top:14px">
+        <h3>Notifications</h3>
+        <p class="box-sub">Être prévenue au lieu de devoir vérifier le site chaque jour.</p>
+        <div class="switch-row">
+          <div class="txt"><b>Versement émis</b><span>E-mail dès qu’un paiement est traité par la Direction des Bourses.</span></div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Notification de versement émis" data-notif="Versement émis"></button>
+        </div>
+        <div class="switch-row">
+          <div class="txt"><b>Rappel de justificatifs</b><span>Rappel avant la date limite d’envoi du certificat de scolarité.</span></div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Rappel de justificatifs" data-notif="Rappel de justificatifs"></button>
+        </div>
+        <div class="switch-row">
+          <div class="txt"><b>Alerte de connexion</b><span>Message si une connexion a lieu depuis un nouvel appareil.</span></div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Alerte de connexion" data-notif="Alerte de connexion"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paiements -->
+    <section class="panel" id="panel-paiements" role="tabpanel" aria-labelledby="tab-paiements" hidden>
+      <div class="filters" role="group" aria-label="Filtrer les versements">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="chip" type="button" data-filter="paid" aria-pressed="false">Payés</button>
+        <button class="chip" type="button" data-filter="waiting" aria-pressed="false">En attente</button>
+      </div>
+      <ul class="pay-list" id="all-pays"></ul>
+      <div class="notice notice-blue">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span><b>Délai bancaire :</b> après la date de traitement, le virement arrive en général sous 2 à 5 jours ouvrés selon la banque. Le statut passe alors de « Traité » à « Payé ».</span>
+      </div>
+    </section>
+
+    <!-- Cursus -->
+    <section class="panel" id="panel-cursus" role="tabpanel" aria-labelledby="tab-cursus" hidden>
+      <div class="card box">
+        <h3>Mon parcours</h3>
+        <p class="box-sub">Historique fictif, tel qu’il serait présenté à l’étudiant et à l’administration.</p>
+        <ul class="timeline">
+          <li class="current">
+            <span class="dot" aria-hidden="true"></span>
+            <b>2026/2027 — Licence Informatique, 2<sup>e</sup> année (en cours)</b>
+            <span>Lyon, France · Certificat de scolarité transmis le 22 septembre 2026 · Allocation renouvelée</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <b>2025/2026 — Licence Informatique, 1<sup>re</sup> année</b>
+            <span>Lyon, France · Année validée · 10 versements émis</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <b>2025 — Attribution de la bourse</b>
+            <span>Décision fictive MES/DB du 15 juillet 2025 · Arrivée en France le 28 août 2025</span>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <b>2024 — Baccalauréat</b>
+            <span>Thiès, Sénégal · Série S1</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RIB -->
+    <section class="panel" id="panel-rib" role="tabpanel" aria-labelledby="tab-rib" hidden>
+      <div class="card box">
+        <h3>Coordonnées bancaires de versement</h3>
+        <p class="box-sub">Titulaire fictif : FALL Awa · Banque fictive, agence de Lyon</p>
+        <div class="iban" id="iban">FR76 •••• •••• •••• •••• •••• 472</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-ghost btn-sm" type="button" id="reveal-iban" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Afficher temporairement</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" type="button" id="change-rib">Demander un changement de RIB</button>
+        </div>
+        <div class="notice notice-green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span><b>Protection des données :</b> l’IBAN est masqué par défaut, son affichage complet exige une ré-authentification, se referme automatiquement et chaque consultation est journalisée. Un changement de RIB demande un justificatif et une validation par la Direction des Bourses — jamais un simple formulaire libre.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <b style="color:var(--ink)">Démonstration — données fictives.</b><br>
+      Maquette de proposition réalisée par un étudiant boursier. Elle ne remplace pas le service officiel et ne collecte aucune donnée.
+    </div>
+    <div>Accessibilité · Mentions légales · Protection des données<br><span style="font-size:.83rem">(liens de maquette, non actifs)</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  var toast = $("#toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+  }
+
+  /* ---------- Données fictives ---------- */
+  var payments = [
+    {month:"Janv.", year:"2027", label:"Janvier 2027", date:"Traitement estimé : 5 – 10 janv. 2027", amount:150000, eur:"228,67 €", status:"waiting"},
+    {month:"Déc.",  year:"2026", label:"Décembre 2026", date:"Traité le 8 décembre 2026", amount:150000, eur:"228,67 €", status:"paid"},
+    {month:"Nov.",  year:"2026", label:"Novembre 2026", date:"Traité le 6 novembre 2026", amount:150000, eur:"228,67 €", status:"paid"},
+    {month:"Oct.",  year:"2026", label:"Octobre 2026", date:"Traité le 7 octobre 2026", amount:150000, eur:"228,67 €", status:"paid"},
+    {month:"Sept.", year:"2026", label:"Septembre 2026", date:"Traité le 9 septembre 2026", amount:150000, eur:"228,67 €", status:"paid"},
+    {month:"Juil.", year:"2026", label:"Juillet 2026", date:"Traité le 8 juillet 2026", amount:150000, eur:"228,67 €", status:"paid"},
+    {month:"Juin",  year:"2026", label:"Juin 2026", date:"Traité le 5 juin 2026", amount:150000, eur:"228,67 €", status:"paid"}
+  ];
+  function fmt(n){ return n.toLocaleString("fr-FR").replace(/ | /g," ") + " FCFA"; }
+  function payItem(p){
+    var li = document.createElement("li");
+    li.className = "pay" + (p.status === "waiting" ? " wait" : "");
+    li.dataset.status = p.status;
+    var badge = p.status === "paid"
+      ? '<span class="status status-ok">Payé</span>'
+      : '<span class="status status-wait">En attente</span>';
+    li.innerHTML =
+      '<div class="month" aria-hidden="true"><div>' + p.month + '<small>' + p.year + '</small></div></div>' +
+      '<div class="info"><b>Versement de ' + p.label.toLowerCase() + '</b><span>' + p.date + '</span><div style="margin-top:6px">' + badge + '</div></div>' +
+      '<div class="amount"><b>' + fmt(p.amount) + '</b><span>soit ' + p.eur + '</span></div>';
+    return li;
+  }
+  var allPays = $("#all-pays"), recentPays = $("#recent-pays");
+  payments.forEach(function(p){ allPays.appendChild(payItem(p)); });
+  payments.slice(0,3).forEach(function(p){ recentPays.appendChild(payItem(p)); });
+
+  /* Filtres paiements */
+  $$(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      $$(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      var f = chip.dataset.filter;
+      $$("#all-pays .pay").forEach(function(li){
+        li.style.display = (f === "all" || li.dataset.status === f) ? "" : "none";
+      });
+    });
+  });
+
+  /* ---------- Graphique ---------- */
+  var chartData = [
+    {m:"Sept.", label:"Septembre 2026", value:150000, note:"Payé — traité le 9 septembre 2026"},
+    {m:"Oct.",  label:"Octobre 2026",   value:150000, note:"Payé — traité le 7 octobre 2026"},
+    {m:"Nov.",  label:"Novembre 2026",  value:150000, note:"Payé — traité le 6 novembre 2026"},
+    {m:"Déc.",  label:"Décembre 2026",  value:150000, note:"Payé — traité le 8 décembre 2026"},
+    {m:"Janv.", label:"Janvier 2027",   value:150000, note:"En attente — traitement estimé du 5 au 10 janvier 2027", expected:true},
+    {m:"Févr.", label:"Février 2027",   value:150000, note:"À venir — versement mensuel prévu", expected:true}
+  ];
+  var chart = $("#chart"), chartDetail = $("#chart-detail");
+  chartData.forEach(function(d, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bar-col";
+    btn.setAttribute("aria-pressed", i === 3 ? "true" : "false");
+    btn.setAttribute("aria-label", d.label + " : " + fmt(d.value) + ". " + d.note);
+    btn.innerHTML = '<span class="bar' + (d.expected ? " expected" : "") + '" style="height:' + (d.expected ? 78 : 92) + '%"></span><span class="m">' + d.m + '</span>';
+    btn.addEventListener("click", function(){
+      $$(".bar-col", chart).forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      chartDetail.innerHTML = "<b>" + d.label + " — " + fmt(d.value) + "</b> (228,67 €)<br>" + d.note + ".";
+    });
+    chart.appendChild(btn);
+  });
+  chartDetail.innerHTML = "<b>Décembre 2026 — 150 000 FCFA</b> (228,67 €)<br>Payé — traité le 8 décembre 2026.";
+
+  /* ---------- Connexion simulée ---------- */
+  var viewLogin = $("#view-login"), viewApp = $("#view-app");
+  function enterApp(){
+    viewLogin.classList.add("hidden");
+    viewApp.classList.remove("hidden");
+    window.scrollTo({top:0});
+    showToast("Bienvenue dans la démo, Awa (étudiante fictive).");
+    $("#tab-apercu").focus({preventScroll:true});
+  }
+  $("#enter-demo").addEventListener("click", enterApp);
+  $("#logout-btn").addEventListener("click", function(){
+    viewApp.classList.add("hidden");
+    viewLogin.classList.remove("hidden");
+    $("#step-code").classList.add("hidden");
+    $("#step-credentials").classList.remove("hidden");
+    window.scrollTo({top:0});
+    showToast("Session fermée. À bientôt.");
+  });
+  $("#forgot-btn").addEventListener("click", function(){
+    showToast("Démo : un lien de réinitialisation serait envoyé à l’e-mail vérifié du compte.");
+  });
+  $("#toggle-password").addEventListener("click", function(){
+    var pw = $("#password");
+    var show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    this.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+  });
+  $("#form-credentials").addEventListener("submit", function(e){
+    e.preventDefault();
+    var id = $("#student-id").value.trim(), pw = $("#password").value;
+    var err = $("#login-error");
+    if (!id || pw.length < 4){
+      err.textContent = "Renseignez votre numéro d’étudiant et votre mot de passe personnel (4 caractères minimum dans cette démo).";
+      err.classList.add("show");
+      return;
+    }
+    err.classList.remove("show");
+    $("#step-credentials").classList.add("hidden");
+    $("#step-code").classList.remove("hidden");
+    var first = $(".code-boxes input");
+    if (first) first.focus();
+  });
+  $("#back-btn").addEventListener("click", function(){
+    $("#step-code").classList.add("hidden");
+    $("#step-credentials").classList.remove("hidden");
+  });
+
+  var codeInputs = $$(".code-boxes input");
+  codeInputs.forEach(function(input, i){
+    input.addEventListener("input", function(){
+      input.value = input.value.replace(/\D/g,"").slice(0,1);
+      if (input.value && i < codeInputs.length - 1) codeInputs[i+1].focus();
+    });
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Backspace" && !input.value && i > 0) codeInputs[i-1].focus();
+    });
+    input.addEventListener("paste", function(e){
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
+      text.split("").forEach(function(ch, j){ if (codeInputs[j]) codeInputs[j].value = ch; });
+      var next = Math.min(text.length, 5);
+      codeInputs[next].focus();
+    });
+  });
+  $("#form-code").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = codeInputs.map(function(i){ return i.value; }).join("");
+    var err = $("#code-error");
+    if (code !== "482913"){
+      err.textContent = "Code incorrect ou incomplet. Dans cette démo, utilisez le code fictif affiché ci-dessous.";
+      err.classList.add("show");
+      return;
+    }
+    err.classList.remove("show");
+    enterApp();
+  });
+
+  /* ---------- Onglets ---------- */
+  var tabs = $$(".tab");
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var active = t === tab;
+      t.setAttribute("aria-selected", active ? "true" : "false");
+      t.tabIndex = active ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !active;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ selectTab(tab, false); });
+    tab.addEventListener("keydown", function(e){
+      var j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (j !== null){ e.preventDefault(); selectTab(tabs[j], true); }
+    });
+  });
+  $$("[data-goto]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selectTab($("#tab-" + btn.dataset.goto), false);
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+
+  /* ---------- RIB ---------- */
+  var ibanEl = $("#iban"), revealBtn = $("#reveal-iban"), ibanTimer = null;
+  var IBAN_MASKED = "FR76 •••• •••• •••• •••• •••• 472";
+  var IBAN_FULL = "FR76 3000 4000 3200 0001 2345 472";
+  revealBtn.addEventListener("click", function(){
+    var showing = revealBtn.getAttribute("aria-pressed") === "true";
+    clearTimeout(ibanTimer);
+    if (showing){
+      ibanEl.textContent = IBAN_MASKED;
+      revealBtn.setAttribute("aria-pressed","false");
+      revealBtn.querySelector("span").textContent = "Afficher temporairement";
+    } else {
+      ibanEl.textContent = IBAN_FULL;
+      revealBtn.setAttribute("aria-pressed","true");
+      revealBtn.querySelector("span").textContent = "Masquer maintenant";
+      showToast("Affichage journalisé (simulation) — masquage automatique dans 15 secondes.");
+      ibanTimer = setTimeout(function(){
+        ibanEl.textContent = IBAN_MASKED;
+        revealBtn.setAttribute("aria-pressed","false");
+        revealBtn.querySelector("span").textContent = "Afficher temporairement";
+      }, 15000);
+    }
+  });
+  $("#change-rib").addEventListener("click", function(){
+    showToast("Démo : la demande exigerait un RIB justificatif et une validation administrative.");
+  });
+
+  /* ---------- Notifications ---------- */
+  $$(".switch").forEach(function(sw){
+    sw.addEventListener("click", function(){
+      var on = sw.getAttribute("aria-checked") !== "true";
+      sw.setAttribute("aria-checked", on ? "true" : "false");
+      showToast(sw.dataset.notif + " : " + (on ? "activé" : "désactivé") + " (simulation).");
+    });
+  });
+
+  /* ---------- Attestation téléchargeable ---------- */
+  $("#download-attestation").addEventListener("click", function(){
+    var text = [
+      "DÉMONSTRATION — DONNÉES FICTIVES",
+      "",
+      "République du Sénégal — Ministère de l’Éducation",
+      "Direction des Bourses",
+      "",
+      "ATTESTATION D’ALLOCATION (maquette)",
+      "",
+      "Je soussignée, la Direction des Bourses, atteste que :",
+      "  FALL Awa (étudiante fictive n° SN-2026-0847)",
+      "bénéficie d’une allocation mensuelle de 150 000 FCFA (228,67 €),",
+      "du 1er octobre 2025 au 31 juillet 2028, versée par virement bancaire.",
+      "",
+      "Document généré par la démonstration de refonte — sans valeur officielle."
+    ].join("\n");
+    var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "attestation-demo-donnees-fictives.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    showToast("Attestation de démonstration téléchargée.");
+  });
+})();
+</script>
+</body>
+</html>
