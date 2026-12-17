@@ -154,8 +154,10 @@ section.block{padding:44px 0 6px}
 .tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
   font-weight:700;padding:10px 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
 @media(max-width:640px){
-  .tabs{display:grid;grid-template-columns:1fr 1fr}
-  .tab{justify-content:center;padding:11px 8px;font-size:.95rem}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tab{width:100%;min-width:0;justify-content:center;flex-wrap:wrap;row-gap:4px;
+    padding:11px 8px;font-size:.95rem;text-align:center}
+  .tab .tab-badge{flex:0 0 auto}
 }
 .tab .tab-badge{background:#f5d90a;color:#231d00;font-size:.68rem;font-weight:800;letter-spacing:.05em;
   text-transform:uppercase;padding:2px 8px;border-radius:999px}
