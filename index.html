@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006b3f'/%3E%3Cpath d='M32 16 8 27l24 11 24-11-24-11Zm-14 16v9c0 4 6.3 7 14 7s14-3 14-7v-9l-14 6.4L18 32Z' fill='%23ffffff'/%3E%3C/svg%3E" />
-<title>Extranet Bourses — Démonstration de refonte</title>
+<title>Extranet des allocations (bourse et aide) — Démonstration de refonte</title>
 <meta name="description" content="Maquette de proposition pour moderniser l’extranet des bénéficiaires d’une bourse ou d’une aide à l’étranger (SGEE) : connexion renforcée, statut des versements, renouvellement en ligne. Données 100 % fictives." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Extranet Bourses — Démonstration de refonte" />
+<meta property="og:title" content="Extranet des allocations (bourse et aide) — Démonstration de refonte" />
 <meta property="og:description" content="Proposition d’un étudiant bénéficiaire : authentification renforcée, paiements explicites, renouvellement en ligne sans courrier postal. Données fictives." />
 <meta name="theme-color" content="#006b3f" />
 <meta name="referrer" content="no-referrer" />
@@ -41,6 +41,8 @@ button,input{font:inherit}
 button{cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.skip-link{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;margin:0;padding:12px 18px;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:#14231b;color:#ffe98a;font-weight:700;z-index:100;border-radius:12px}
 
 /* Bandeau démo */
 .demo-banner{position:sticky;top:0;z-index:60;background:#14231b;color:#ffe98a;text-align:center;
@@ -113,7 +115,7 @@ button{cursor:pointer;min-height:44px}
   font-size:.9rem;font-weight:600;margin-bottom:14px}
 .error.show{display:block}
 .forgot{display:block;text-align:center;margin-top:14px;color:var(--green);font-weight:600;font-size:.92rem;
-  padding:8px;background:none;border:none;width:100%}
+  padding:8px;min-height:44px;background:none;border:none;width:100%}
 
 /* Code de vérification */
 .code-boxes{display:flex;gap:9px;justify-content:space-between;margin:6px 0 4px}
@@ -136,6 +138,7 @@ button{cursor:pointer;min-height:44px}
 .profile-btn[aria-pressed="true"]{background:var(--green);color:#fff}
 @media(prefers-color-scheme:dark){.profile-btn[aria-pressed="true"]{color:#08130c}}
 .profile-switch.dash{margin:18px 0 0}
+.scenario-note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
 .allocation-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold-text);
   border:1.5px solid var(--gold);font-weight:800;font-size:.9rem;padding:7px 14px;border-radius:999px;margin-top:10px}
 @media(max-width:520px){.profile-switch{justify-content:flex-start}.segmented{width:100%}.profile-btn{flex:1}}
@@ -195,7 +198,7 @@ section.block{padding:44px 0 6px}
 .kpi .detail{color:var(--muted);font-size:.92rem}
 .kpi.hero-kpi{background:linear-gradient(140deg,#006b3f,#004d2c);color:#fff;border:none}
 .kpi.hero-kpi .label,.kpi.hero-kpi .detail,.kpi.hero-kpi .big small{color:#cdeeda}
-.status{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.84rem;padding:5px 12px;border-radius:999px}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.84rem;padding:5px 12px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .status-ok{background:var(--green-soft);color:var(--green)}
 .kpi.hero-kpi .status-ok{background:rgba(255,255,255,.18);color:#fff}
@@ -286,7 +289,7 @@ section.block{padding:44px 0 6px}
 .doc-grid{display:grid;gap:14px;margin-top:14px}
 @media(min-width:820px){.doc-grid{grid-template-columns:1fr 1fr}}
 .doc{padding:22px;display:flex;flex-direction:column;gap:12px}
-.doc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.doc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .doc-head h3{font-size:1.05rem}
 .doc .meta{color:var(--muted);font-size:.9rem;margin:0}
 .dropzone{border:2px dashed var(--line);border-radius:14px;background:var(--surface2);padding:20px 16px;text-align:center;color:var(--muted);transition:border-color .15s,background .15s}
@@ -307,7 +310,7 @@ section.block{padding:44px 0 6px}
 footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface)}
 .footer-in{padding:26px 0 34px;display:grid;gap:10px;color:var(--muted);font-size:.9rem}
 @media(min-width:760px){.footer-in{grid-template-columns:1fr auto;align-items:center}}
-.footer-link{background:none;border:none;color:var(--green);font-weight:700;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+.footer-link{background:none;border:none;color:var(--green);font-weight:700;padding:6px 4px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
 .reauth{margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
 .reauth label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
 .reauth .hint{color:var(--muted);font-size:.85rem;margin:8px 0 0}
@@ -318,6 +321,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
 </style>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <div class="demo-banner" role="note">Démonstration — données fictives <span>· maquette de refonte, aucun service réel n’est contacté</span></div>
 
@@ -328,7 +332,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     </div>
     <div>
       <div class="rep">République du Sénégal</div>
-      <div class="ministry">Ministère de l’Enseignement supérieur</div>
+      <div class="ministry">Ministère de l’Enseignement supérieur, de la Recherche et de l’Innovation</div>
       <div class="service">Direction des Bourses · SGEE (Service de Gestion des Étudiants à l’Étranger) — Espace étudiant</div>
     </div>
     <div class="spacer"></div>
@@ -340,7 +344,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
   <div class="tricolore" aria-hidden="true"></div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="contenu">
 
   <!-- ============ VUE CONNEXION ============ -->
   <div id="view-login">
@@ -401,7 +405,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
               <label for="password">Mot de passe <span class="hint">(personnel, jamais votre date de naissance)</span></label>
               <div class="input-row">
                 <input id="password" name="password" type="password" autocomplete="off" value="motdepasse-demo" />
-                <button type="button" class="eye" id="toggle-password" aria-label="Afficher le mot de passe">
+                <button type="button" class="eye" id="toggle-password" aria-label="Afficher le mot de passe" aria-pressed="false">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
@@ -460,7 +464,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           <h3>Aujourd’hui <span class="tag tag-old">Site actuel</span></h3>
           <ul>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-              <div><b>Connexion non chiffrée (HTTP)</b><span>Adresse en IP brute, navigateur qui affiche « Non sécurisé ».</span><br><span class="url-demo">http://90.115.•••.•••/extranet/…</span></div></li>
+              <div><b>Connexion non chiffrée (HTTP)</b><span>Adresse en IP brute, navigateur qui affiche « Non sécurisé ».</span><br><span class="url-demo">http://•••.•••.•••.•••/extranet/…</span></div></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
               <div><b>Accès devinable</b><span>Numéro d’étudiant + date de naissance suffisent à ouvrir une fiche.</span></div></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -474,7 +478,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           </ul>
         </div>
         <div class="card col new">
-          <h3>Avec la refonte <span class="tag tag-new">Cette démo</span></h3>
+          <h3>Avec la refonte <span class="tag tag-new">Proposition</span></h3>
           <ul>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
               <div><b>HTTPS de bout en bout</b><span>Nom de domaine officiel du SGEE (adresse ci-dessous à titre d’exemple), certificat valide, données chiffrées en transit.</span><br><span class="url-demo">https://extranet.sgee-sn.org</span></div></li>
@@ -503,6 +507,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         <h1 id="dash-name">Bonjour, Awa Fall</h1>
         <p id="dash-subtitle">Étudiante fictive n° SN-2025-0847 · Licence Informatique, Lyon (France) · Année 2026/2027</p>
         <span class="allocation-badge" id="allocation-badge">Type d’allocation : Aide</span>
+        <p class="scenario-note">Situation fictive arrêtée au 17 décembre 2026 : les statuts ci-dessous correspondent à cette date.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <span class="session-note">
@@ -516,7 +521,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     <div class="profile-switch dash">
       <div class="ps-txt">
         <b>Profil de démonstration : Aide / Bourse</b>
-        <small>Basculez pour comparer les deux régimes : type, montant et historique changent, le parcours reste le même.</small>
+        <small>Basculez pour comparer les deux régimes : type, montant et historique changent, le parcours reste le même. Le dossier de renouvellement repart alors de son état initial.</small>
       </div>
       <div class="segmented" role="group" aria-label="Choisir le profil de démonstration">
         <button class="profile-btn" type="button" data-profile="aide" aria-pressed="true">Aide</button>
@@ -539,7 +544,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         <div class="card kpi hero-kpi">
           <div class="label" id="kpi-label">Aide mensuelle</div>
           <div class="big" id="kpi-amount">125 000 <small>FCFA · soit 190,56 €</small></div>
-          <div class="detail" id="kpi-detail">Aide d’études à l’étranger · versée par virement bancaire</div>
+          <div class="detail" id="kpi-detail">Aide d’études à l’étranger · versée par virement bancaire · conversion indicative (1 € = 655,957 FCFA)</div>
           <p style="margin:14px 0 0"><span class="status status-ok" id="kpi-status">Aide active</span></p>
         </div>
         <div class="card kpi">
@@ -557,7 +562,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
 
       <div class="grid2">
         <div class="card box">
-          <h3>Versements de l’année 2026/2027</h3>
+          <h3>Versements récents — août 2026 à janvier 2027</h3>
           <p class="box-sub">Touchez une barre pour le détail. La barre hachurée est le versement attendu.</p>
           <div class="chart" id="chart" role="group" aria-label="Graphique des versements mensuels"></div>
           <div class="chart-detail" id="chart-detail" aria-live="polite"></div>
@@ -571,8 +576,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       </div>
       <div class="card renew-banner">
         <div>
-          <h3>Renouvellement 2026/2027 — dossier déposé en ligne</h3>
-          <p>Résultats 2025/2026 validés, certificat d’inscription déposé et en attente de validation. Aucun courrier postal : accusé de réception immédiat.</p>
+          <h3 id="renew-banner-title">Renouvellement 2026/2027 — dossier déposé en ligne</h3>
+          <p id="renew-banner-text">Résultats 2025/2026 validés, certificat d’inscription déposé et en attente de validation. Aucun courrier postal : accusé de réception immédiat.</p>
         </div>
         <button class="btn btn-primary btn-sm" type="button" data-goto="renouvellement" style="width:auto">Suivre mon dossier</button>
       </div>
@@ -594,19 +599,20 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <div><dt>Année de naissance</dt><dd>2004, à Thiès (Sénégal)</dd></div>
             <div><dt>Pays et ville d’études</dt><dd>France — Lyon</dd></div>
             <div><dt>Établissement</dt><dd>Université (fictive) — Licence Informatique</dd></div>
-            <div><dt>Budget</dt><dd>Direction des Bourses — gestion SGEE</dd></div>
+            <div><dt>Budget / gestion</dt><dd>Direction des Bourses — SGEE</dd></div>
           </dl>
         </div>
         <div class="card box">
           <h3>Mon allocation</h3>
-          <p class="box-sub" id="allocation-sub">Décision fictive n° 00000 MES/DB du 15 juillet 2025.</p>
+          <p class="box-sub" id="allocation-sub">Décision fictive n° DÉMO-2025-001 MES/DB du 15 juillet 2025.</p>
           <dl class="dl" id="allocation-list">
             <div><dt>Type d’allocation</dt><dd>Aide</dd></div>
             <div><dt>Montant mensuel</dt><dd>125 000 FCFA (190,56 €)</dd></div>
-            <div><dt>État</dt><dd><span class="status status-ok">Active</span></dd></div>
+            <div><dt>État</dt><dd><span class="status status-ok">Aide active</span></dd></div>
             <div><dt>Début / fin</dt><dd>01/10/2025 → 31/07/2028</dd></div>
             <div><dt>Dernier traitement</dt><dd>8 décembre 2026</dd></div>
             <div><dt>Mode de paiement</dt><dd>Virement — France</dd></div>
+            <div><dt>Conditions</dt><dd>Renouvellement annuel sur justificatifs</dd></div>
           </dl>
           <button class="btn btn-primary btn-sm" type="button" id="download-attestation" style="width:auto;margin-top:18px">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
@@ -618,11 +624,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         <h3>Notifications</h3>
         <p class="box-sub">Recevoir une alerte au lieu de devoir vérifier le site chaque jour. (Réglages simulés : rien n’est enregistré.)</p>
         <div class="switch-row">
-          <div class="txt"><b>Versement émis</b><span>E-mail dès qu’un paiement est traité par le SGEE.</span></div>
+          <div class="txt"><b>Versement émis</b><span>E-mail ou SMS dès qu’un paiement est traité par le SGEE.</span></div>
           <button class="switch" role="switch" aria-checked="true" aria-label="Notification de versement émis" data-notif="Versement émis"></button>
         </div>
         <div class="switch-row">
-          <div class="txt"><b>Rappel de justificatifs</b><span>Rappel avant la date limite d’envoi du certificat de scolarité.</span></div>
+          <div class="txt"><b>Rappel de justificatifs</b><span>Rappel avant la date limite de dépôt des pièces de renouvellement (résultats et certificat d’inscription).</span></div>
           <button class="switch" role="switch" aria-checked="true" aria-label="Rappel de justificatifs" data-notif="Rappel de justificatifs"></button>
         </div>
         <div class="switch-row">
@@ -642,7 +648,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       <ul class="pay-list" id="all-pays"></ul>
       <div class="notice notice-blue">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-        <span><b>Délai bancaire :</b> après la date de traitement, le virement arrive en général sous 2 à 5 jours ouvrés selon la banque. Le statut passe alors de « Traité » à « Payé ».</span>
+        <span><b>Délai bancaire :</b> après la date de traitement, le virement arrive en général sous 2 à 5 jours ouvrés selon la banque. Le statut passe alors de « Traité » à « Payé ». Si un versement reste absent après ce délai, l’étudiant pourrait le signaler depuis une messagerie sécurisée intégrée (proposition), avec un historique des échanges, au lieu d’appeler sans trace.</span>
       </div>
     </section>
 
@@ -653,7 +659,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         <div class="doc-head">
           <div>
             <h3>Renouvellement 2026/2027</h3>
-            <p class="box-sub" style="margin-bottom:0">Déposez vos deux pièces directement ici, au lieu de les envoyer chaque année par courrier postal.</p>
+            <p class="box-sub" style="margin-bottom:0">Déposez vos deux pièces directement ici, au lieu de les envoyer chaque année par courrier postal. Date limite de dépôt (fictive) : 31 décembre 2026.</p>
           </div>
           <span class="status status-pending" id="renew-global-status">En cours de validation</span>
         </div>
@@ -682,7 +688,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <b>Remplacer cette pièce</b>
             Glissez un fichier ici, ou
             <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-upload-btn>Choisir un fichier (simulation)</button></div>
-            <small>Aucun envoi réel : la démo ne téléverse rien.</small>
+            <small>Aucun envoi réel : la démo ne téléverse rien. Tout remplacement rouvre la validation de la pièce.</small>
             <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-upload-input aria-label="Déposer les résultats de l’année précédente (simulation)">
           </div>
         </article>
@@ -702,7 +708,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <b>Remplacer cette pièce</b>
             Glissez un fichier ici, ou
             <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-upload-btn>Choisir un fichier (simulation)</button></div>
-            <small>Aucun envoi réel : la démo ne téléverse rien.</small>
+            <small>Aucun envoi réel : la démo ne téléverse rien. Tout remplacement rouvre la validation de la pièce.</small>
             <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-upload-input aria-label="Déposer le certificat d’inscription (simulation)">
           </div>
         </article>
@@ -723,7 +729,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           <li class="current">
             <span class="dot" aria-hidden="true"></span>
             <b>2026/2027 — Licence Informatique, 2<sup>e</sup> année (en cours)</b>
-            <span>Lyon, France · Certificat d’inscription déposé en ligne le 9 décembre 2026 · Renouvellement en cours de validation, allocation maintenue</span>
+            <span>Lyon, France · Certificat d’inscription déposé en ligne le 9 décembre 2026 · Renouvellement de l’aide en cours de validation, aide maintenue</span>
           </li>
           <li>
             <span class="dot" aria-hidden="true"></span>
@@ -732,7 +738,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           </li>
           <li>
             <span class="dot" aria-hidden="true"></span>
-            <b>2025 — Attribution de la bourse</b>
+            <b>2025 — Attribution de l’aide</b>
             <span>Décision fictive MES/DB du 15 juillet 2025 · Arrivée en France le 28 août 2025</span>
           </li>
           <li>
@@ -815,15 +821,15 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       personLabel: "étudiante fictive", id: "SN-2025-0847", ackSuffix: "0847",
       subtitle: "Étudiante fictive n° SN-2025-0847 · Licence Informatique, Lyon (France) · Année 2026/2027",
       amount: 125000, eur: "190,56 €",
-      kpiLabel: "Aide mensuelle", kpiDetail: "Aide d’études à l’étranger · versée par virement bancaire",
+      kpiLabel: "Aide mensuelle", kpiDetail: "Aide d’études à l’étranger · versée par virement bancaire · conversion indicative (1 € = 655,957 FCFA)",
       status: "Aide active",
       nextDetail: "Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifiée dès l’émission.",
       periodBig: "2025 → 2028",
       periodDetail: "Du 1er octobre 2025 au 31 juillet 2028, sous réserve de réussite et de justificatifs annuels.",
       birth: "2004, à Thiès (Sénégal)", cityLine: "France — Lyon",
       establishment: "Université (fictive) — Licence Informatique",
-      decision: "Décision fictive n° 00000 MES/DB du 15 juillet 2025.",
-      startEnd: "01/10/2025 → 31/07/2028",
+      decision: "Décision fictive n° DÉMO-2025-001 MES/DB du 15 juillet 2025.",
+      startEnd: "01/10/2025 → 31/07/2028", conditions: "Renouvellement annuel sur justificatifs (résultats + certificat d’inscription)",
       ribSub: "Titulaire fictif : FALL Awa · Banque fictive, agence de Lyon",
       ibanMasked: "FR69 •••• •••• •••• •••• •••• 472",
       ibanFull: "FR69 3000 4000 3200 0001 2345 472",
@@ -842,15 +848,15 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       personLabel: "étudiant fictif", id: "SN-2025-1123", ackSuffix: "1123",
       subtitle: "Étudiant fictif n° SN-2025-1123 · Master Mathématiques appliquées, Grenoble (France) · Année 2026/2027",
       amount: 200000, eur: "304,90 €",
-      kpiLabel: "Bourse mensuelle", kpiDetail: "Bourse d’études à l’étranger · versée par virement bancaire",
+      kpiLabel: "Bourse mensuelle", kpiDetail: "Bourse d’études à l’étranger · versée par virement bancaire · conversion indicative (1 € = 655,957 FCFA)",
       status: "Bourse active",
       nextDetail: "Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifié dès l’émission.",
       periodBig: "2025 → 2027",
       periodDetail: "Du 1er octobre 2025 au 31 juillet 2027, sous réserve de validation de chaque année et de justificatifs annuels.",
       birth: "2002, à Dakar (Sénégal)", cityLine: "France — Grenoble",
       establishment: "Université (fictive) — Master Mathématiques appliquées",
-      decision: "Décision fictive n° 00000 MES/DB du 18 juillet 2025.",
-      startEnd: "01/10/2025 → 31/07/2027",
+      decision: "Décision fictive n° DÉMO-2025-002 MES/DB du 18 juillet 2025.",
+      startEnd: "01/10/2025 → 31/07/2027", conditions: "Validation de chaque année du master + justificatifs annuels",
       ribSub: "Titulaire fictif : SOW Ibrahima · Banque fictive, agence de Grenoble",
       ibanMasked: "FR62 •••• •••• •••• •••• •••• 981",
       ibanFull: "FR62 3000 4000 3200 0007 6543 981",
@@ -963,6 +969,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       showToast("Onglet Renouvellement — déposez vos pièces en ligne, sans courrier postal.");
       $("#tab-" + tabName).focus({preventScroll:true});
     } else {
+      selectTab($("#tab-apercu"), false);
       showToast("Bienvenue dans la démo, " + profile().firstName + " (" + profile().personLabel + ", profil " + profile().type + ").");
       $("#tab-apercu").focus({preventScroll:true});
     }
@@ -979,12 +986,19 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     $$(".code-boxes input").forEach(function(i){ i.value = ""; });
     $("#code-error").classList.remove("show");
     $("#login-error").classList.remove("show");
+    codeAttempts = 0;
     var pw = $("#password");
+    pw.value = "motdepasse-demo";
     pw.type = "password";
     $("#toggle-password").setAttribute("aria-label", "Afficher le mot de passe");
-    if (typeof maskIban === "function") maskIban();
+    $("#toggle-password").setAttribute("aria-pressed", "false");
+    /* Reinitialisation complete : onglet, filtre, notifications, dossier, RIB */
+    selectTab($("#tab-apercu"), false);
+    $$(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.dataset.filter === "all" ? "true" : "false"); });
+    $$(".switch").forEach(function(sw, i){ sw.setAttribute("aria-checked", i < 2 ? "true" : "false"); });
+    renderProfile();
     window.scrollTo({top:0});
-    showToast("Session fermée (simulation). À bientôt.");
+    showToast("Session fermée (simulation) — états de la démo réinitialisés. À bientôt.");
   });
   $("#forgot-btn").addEventListener("click", function(){
     showToast("Démo : un lien de réinitialisation serait envoyé à l’e-mail vérifié du compte.");
@@ -994,6 +1008,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     var show = pw.type === "password";
     pw.type = show ? "text" : "password";
     this.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+    this.setAttribute("aria-pressed", show ? "true" : "false");
   });
   $("#form-credentials").addEventListener("submit", function(e){
     e.preventDefault();
@@ -1040,14 +1055,20 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     if (code !== "482913"){
       codeAttempts++;
       if (codeAttempts >= 3){
-        err.textContent = "Trop de tentatives : saisie verrouillée 30 secondes (simulation du verrouillage après échecs répétés). Dans la version réelle, l’alerte de connexion serait aussi envoyée à l’étudiant.";
+        err.textContent = "Trop de tentatives : saisie verrouillée 30 secondes, visite guidée suspendue pendant le verrouillage (simulation du verrouillage après échecs répétés). Dans la version réelle, l’alerte de connexion serait aussi envoyée à l’étudiant.";
         err.classList.add("show");
         codeInputs.forEach(function(i){ i.disabled = true; });
         $("#code-submit").disabled = true;
+        $("#back-btn").disabled = true;
+        $("#enter-demo").disabled = true;
+        $$("[data-enter-tab]").forEach(function(b){ b.disabled = true; });
         setTimeout(function(){
           codeAttempts = 0;
           codeInputs.forEach(function(i){ i.disabled = false; i.value = ""; });
           $("#code-submit").disabled = false;
+          $("#back-btn").disabled = false;
+          $("#enter-demo").disabled = false;
+          $$("[data-enter-tab]").forEach(function(b){ b.disabled = false; });
           err.classList.remove("show");
           codeInputs[0].focus();
         }, 30000);
@@ -1090,8 +1111,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       window.scrollTo({top:0, behavior:"smooth"});
     });
   });
-  /* Lien direct : …#renouvellement ouvre la démo sur cet onglet */
-  if (window.location.hash === "#renouvellement") enterApp("renouvellement");
+  /* Aucun lien direct n'ouvre l'espace : l'entree passe toujours par l'ecran de
+     connexion (ou par la visite guidee, etiquetee comme telle). */
 
   /* ---------- RIB ---------- */
   var ibanEl = $("#iban"), revealBtn = $("#reveal-iban"), ibanTimer = null;
@@ -1138,6 +1159,14 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       showToast("Format refusé : seuls les PDF, JPG et PNG sont acceptés (contrôle simulé, aucun fichier n’est envoyé).");
       return;
     }
+    if (file.type && ["application/pdf","image/jpeg","image/png"].indexOf(file.type) === -1){
+      showToast("Contenu refusé : l’extension ne correspond pas au type réel du fichier. Dans la version réelle, ce contrôle et un antivirus tourneraient côté serveur.");
+      return;
+    }
+    if (file.size === 0){
+      showToast("Fichier vide refusé : déposez une pièce lisible (contrôle simulé, aucun fichier n’est envoyé).");
+      return;
+    }
     if (file.size > 10 * 1024 * 1024){
       showToast("Fichier trop volumineux : 10 Mo maximum (contrôle simulé, aucun fichier n’est envoyé).");
       return;
@@ -1166,12 +1195,30 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       global.className = "status status-todo";
       $("#renew-progress-text").textContent = deposited + " pièce" + (deposited > 1 ? "s" : "") + " sur 2 déposée" + (deposited > 1 ? "s" : "") + " — complétez votre dossier avant la date limite.";
     }
+    var bannerTitle = $("#renew-banner-title"), bannerText = $("#renew-banner-text");
+    if (bannerTitle && bannerText){
+      if (validated === 2){
+        bannerTitle.textContent = "Renouvellement 2026/2027 — dossier validé";
+        bannerText.textContent = "Les deux pièces sont validées : renouvellement accepté, sans aucun courrier postal.";
+      } else if (deposited === 2 && validated === 1){
+        bannerTitle.textContent = "Renouvellement 2026/2027 — dossier déposé en ligne";
+        bannerText.textContent = "Une pièce validée, l’autre déposée et en attente de validation. Aucun courrier postal : accusé de réception immédiat à chaque dépôt.";
+      } else if (deposited === 2){
+        bannerTitle.textContent = "Renouvellement 2026/2027 — validation en cours";
+        bannerText.textContent = "Les deux pièces sont déposées et en attente de validation. Tout remplacement rouvre la validation de la pièce concernée.";
+      } else {
+        bannerTitle.textContent = "Renouvellement 2026/2027 — pièces manquantes";
+        bannerText.textContent = "Complétez votre dossier en ligne avant la date limite fictive du 31 décembre 2026, sans courrier postal.";
+      }
+    }
   }
   function simulateDeposit(card, fileName){
     var now = new Date();
     var dateStr = now.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
     var timeStr = now.toLocaleTimeString("fr-FR", {hour:"numeric", minute:"2-digit"}).replace(":", " h ");
-    var ack = "REN-2026-" + profile().ackSuffix + "-" + (card.dataset.doc === "resultats" ? "1" : "2");
+    var version = (parseInt(card.dataset.version || "1", 10) || 1) + 1;
+    card.dataset.version = version;
+    var ack = "REN-2026-" + profile().ackSuffix + "-" + (card.dataset.doc === "resultats" ? "1" : "2") + "-v" + version;
     card.dataset.state = "deposited";
     var badge = $("[data-doc-status]", card);
     badge.textContent = "Déposé";
@@ -1196,8 +1243,12 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       zone.addEventListener(ev, function(e){ e.preventDefault(); zone.classList.remove("drag"); });
     });
     zone.addEventListener("drop", function(e){
-      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (f) checkAndDeposit(card, f);
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 1){
+        showToast("Une seule pièce à la fois : déposez un seul fichier par pièce (simulation).");
+        return;
+      }
+      if (files && files[0]) checkAndDeposit(card, files[0]);
     });
   });
   updateRenewProgress();
@@ -1223,6 +1274,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     docCards.forEach(function(card){
       var isResults = card.dataset.doc === "resultats";
       card.dataset.state = isResults ? "validated" : "deposited";
+      card.dataset.version = "1";
       var badge = $("[data-doc-status]", card);
       badge.textContent = isResults ? "Validé" : "Déposé";
       badge.className = "status " + (isResults ? "status-valid" : "status-pending");
@@ -1256,7 +1308,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       dlRow("Année de naissance", pr.birth) +
       dlRow("Pays et ville d’études", pr.cityLine) +
       dlRow("Établissement", pr.establishment) +
-      dlRow("Budget", "Direction des Bourses — gestion SGEE");
+      dlRow("Budget / gestion", "Direction des Bourses — SGEE");
     $("#allocation-sub").textContent = pr.decision;
     $("#allocation-list").innerHTML =
       dlRow("Type d’allocation", pr.type) +
@@ -1264,7 +1316,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       dlRow("État", '<span class="status status-ok">' + pr.status + "</span>") +
       dlRow("Début / fin", pr.startEnd) +
       dlRow("Dernier traitement", "8 décembre 2026") +
-      dlRow("Mode de paiement", "Virement — France");
+      dlRow("Mode de paiement", "Virement — France") +
+      dlRow("Conditions", pr.conditions);
     $("#doc-resultats-meta").textContent = pr.docResultatsMeta;
     $("#doc-certificat-meta").textContent = pr.docCertificatMeta;
     $("#timeline").innerHTML = pr.timeline.map(function(item){
