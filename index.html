@@ -249,6 +249,34 @@ section.block{padding:44px 0 6px}
 .switch[aria-checked="true"]::before{background:var(--green2)}
 .switch[aria-checked="true"]::after{left:27px}
 
+
+/* Renouvellement */
+.status-valid{background:var(--green-soft);color:var(--green)}
+.status-pending{background:var(--blue-soft);color:var(--blue)}
+.status-todo{background:var(--gold-soft);color:var(--gold)}
+.renew-progress{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 8px}
+.renew-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:999px;transition:width .5s ease}
+.doc-grid{display:grid;gap:14px;margin-top:14px}
+@media(min-width:820px){.doc-grid{grid-template-columns:1fr 1fr}}
+.doc{padding:22px;display:flex;flex-direction:column;gap:12px}
+.doc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.doc-head h3{font-size:1.05rem}
+.doc .meta{color:var(--muted);font-size:.9rem;margin:0}
+.dropzone{border:2px dashed var(--line);border-radius:14px;background:var(--surface2);padding:20px 16px;text-align:center;color:var(--muted);transition:border-color .15s,background .15s}
+.dropzone.drag{border-color:var(--green2);background:var(--green-soft)}
+.dropzone b{color:var(--ink);display:block;margin-bottom:4px}
+.dropzone small{display:block;margin-top:8px}
+.file-line{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;min-width:0}
+.file-line svg{flex:0 0 auto;color:var(--green)}
+.file-line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.steps{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:15px}
+.steps b{display:block;margin-bottom:3px}
+.steps span{color:var(--muted);font-size:.9rem}
+.renew-banner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:14px;padding:20px 22px;border-color:var(--gold);background:var(--gold-soft)}
+.renew-banner h3{font-size:1.05rem}
+.renew-banner p{margin:4px 0 0;color:var(--muted);font-size:.93rem;max-width:38rem}
 footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface)}
 .footer-in{padding:26px 0 34px;display:grid;gap:10px;color:var(--muted);font-size:.9rem}
 @media(min-width:760px){.footer-in{grid-template-columns:1fr auto;align-items:center}}
@@ -302,6 +330,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           <li>
             <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
             <div><b>Pensé pour le téléphone</b><span>La plupart des boursiers consultent leur fiche depuis un mobile.</span></div>
+          </li>
+          <li>
+            <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <div><b>Renouvellement en ligne</b><span>Résultats et certificat d’inscription déposés sur le site, sans courrier postal.</span></div>
           </li>
         </ul>
       </div>
@@ -390,6 +422,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
               <div><b>Aucun suivi clair</b><span>Pas de statut de versement, pas de notification : l’étudiant devine.</span></div></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
               <div><b>Illisible sur téléphone</b><span>Tableau large à faire défiler horizontalement, texte minuscule.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <div><b>Renouvellement par courrier postal</b><span>Chaque année, résultats de l’année précédente et certificat d’inscription à envoyer par la poste, sans preuve de réception ni suivi.</span></div></li>
           </ul>
         </div>
         <div class="card col new">
@@ -405,6 +439,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
               <div><b>Statut explicite + notifications</b><span>Chaque versement est daté ; e-mail ou SMS dès le traitement.</span></div></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
               <div><b>Conçu mobile d’abord</b><span>Cartes lisibles, grands boutons, accessible au clavier et aux lecteurs d’écran.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              <div><b>Dépôt en ligne du renouvellement</b><span>Les deux pièces sont téléversées depuis l’espace étudiant, avec accusé de réception immédiat et suivi du dossier pièce par pièce.</span></div></li>
           </ul>
         </div>
       </div>
@@ -431,6 +467,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       <button class="tab" role="tab" id="tab-apercu" aria-controls="panel-apercu" aria-selected="true">Aperçu</button>
       <button class="tab" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="false" tabindex="-1">Général</button>
       <button class="tab" role="tab" id="tab-paiements" aria-controls="panel-paiements" aria-selected="false" tabindex="-1">Paiements</button>
+      <button class="tab" role="tab" id="tab-renouvellement" aria-controls="panel-renouvellement" aria-selected="false" tabindex="-1">Renouvellement</button>
       <button class="tab" role="tab" id="tab-cursus" aria-controls="panel-cursus" aria-selected="false" tabindex="-1">Cursus</button>
       <button class="tab" role="tab" id="tab-rib" aria-controls="panel-rib" aria-selected="false" tabindex="-1">RIB</button>
     </div>
@@ -470,6 +507,13 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           <ul class="pay-list" id="recent-pays"></ul>
           <button class="btn btn-ghost btn-sm" type="button" data-goto="paiements" style="margin-top:16px">Voir tout l’historique</button>
         </div>
+      </div>
+      <div class="card renew-banner">
+        <div>
+          <h3>Renouvellement 2026/2027 — dossier déposé en ligne</h3>
+          <p>Résultats 2025/2026 validés, certificat d’inscription déposé et en attente de validation. Aucun courrier postal : accusé de réception immédiat.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" data-goto="renouvellement" style="width:auto">Suivre mon dossier</button>
       </div>
     </section>
 
@@ -534,6 +578,74 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       <div class="notice notice-blue">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
         <span><b>Délai bancaire :</b> après la date de traitement, le virement arrive en général sous 2 à 5 jours ouvrés selon la banque. Le statut passe alors de « Traité » à « Payé ».</span>
+      </div>
+    </section>
+
+
+    <!-- Renouvellement -->
+    <section class="panel" id="panel-renouvellement" role="tabpanel" aria-labelledby="tab-renouvellement" hidden>
+      <div class="card box">
+        <div class="doc-head">
+          <div>
+            <h3>Renouvellement 2026/2027</h3>
+            <p class="box-sub" style="margin-bottom:0">Déposez vos deux pièces directement ici, au lieu de les envoyer chaque année par courrier postal.</p>
+          </div>
+          <span class="status status-pending" id="renew-global-status">En cours de validation</span>
+        </div>
+        <div class="renew-progress" role="progressbar" aria-label="Progression du dossier de renouvellement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" id="renew-progressbar"><span id="renew-progress-fill" style="width:75%"></span></div>
+        <p class="meta" id="renew-progress-text" style="color:var(--muted);font-size:.92rem;margin:0">2 pièces sur 2 déposées · 1 validée sur 2 — dossier complet, validation en cours.</p>
+        <ul class="steps">
+          <li><b>1. Déposez vos pièces</b><span>PDF, JPG ou PNG, depuis votre téléphone ou votre ordinateur.</span></li>
+          <li><b>2. Accusé de réception immédiat</b><span>Un numéro de dépôt horodaté remplace l’envoi postal et son incertitude.</span></li>
+          <li><b>3. Suivez la validation</b><span>Chaque pièce passe de « Déposé » à « Validé », avec notification à chaque étape.</span></li>
+        </ul>
+      </div>
+
+      <div class="doc-grid">
+        <article class="card doc" data-doc="resultats" data-state="validated">
+          <div class="doc-head">
+            <h3>Résultats de l’année précédente</h3>
+            <span class="status status-valid" data-doc-status>Validé</span>
+          </div>
+          <p class="meta">Relevé de notes 2025/2026 — Licence Informatique, 1<sup>re</sup> année.</p>
+          <div class="file-line">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+            <span data-doc-file>releve-notes-2025-2026.pdf</span>
+          </div>
+          <p class="meta" data-doc-detail>Déposé le 14 septembre 2026 à 10 h 24 · Accusé n° REN-2026-0847-1 · Validé le 18 septembre 2026.</p>
+          <div class="dropzone" data-dropzone>
+            <b>Remplacer cette pièce</b>
+            Glissez un fichier ici, ou
+            <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-upload-btn>Choisir un fichier (simulation)</button></div>
+            <small>Aucun envoi réel : la démo ne téléverse rien.</small>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-upload-input aria-label="Déposer les résultats de l’année précédente (simulation)">
+          </div>
+        </article>
+
+        <article class="card doc" data-doc="certificat" data-state="deposited">
+          <div class="doc-head">
+            <h3>Certificat d’inscription</h3>
+            <span class="status status-pending" data-doc-status>Déposé</span>
+          </div>
+          <p class="meta">Certificat d’inscription 2026/2027 — Licence Informatique, 2<sup>e</sup> année.</p>
+          <div class="file-line">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
+            <span data-doc-file>certificat-inscription-2026-2027.pdf</span>
+          </div>
+          <p class="meta" data-doc-detail>Déposé le 22 septembre 2026 à 9 h 07 · Accusé n° REN-2026-0847-2 · En attente de validation par le service.</p>
+          <div class="dropzone" data-dropzone>
+            <b>Remplacer cette pièce</b>
+            Glissez un fichier ici, ou
+            <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-upload-btn>Choisir un fichier (simulation)</button></div>
+            <small>Aucun envoi réel : la démo ne téléverse rien.</small>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-upload-input aria-label="Déposer le certificat d’inscription (simulation)">
+          </div>
+        </article>
+      </div>
+
+      <div class="notice notice-green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        <span><b>Fini le courrier postal :</b> plus d’enveloppe à affranchir, plus de doute sur l’arrivée des pièces. L’accusé de réception est immédiat, le dossier est suivi pièce par pièce, et l’étudiant est notifié dès la validation — ou si une pièce doit être redéposée.</span>
       </div>
     </section>
 
@@ -811,6 +923,67 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
   $("#change-rib").addEventListener("click", function(){
     showToast("Démo : la demande exigerait un RIB justificatif et une validation administrative.");
   });
+
+
+  /* ---------- Renouvellement simulé ---------- */
+  var docCards = $$("[data-doc]");
+  function updateRenewProgress(){
+    var deposited = 0, validated = 0, score = 0;
+    docCards.forEach(function(card){
+      if (card.dataset.state === "validated"){ deposited++; validated++; score += 50; }
+      else if (card.dataset.state === "deposited"){ deposited++; score += 25; }
+    });
+    $("#renew-progress-fill").style.width = score + "%";
+    $("#renew-progressbar").setAttribute("aria-valuenow", score);
+    var global = $("#renew-global-status");
+    if (validated === 2){
+      global.textContent = "Dossier validé";
+      global.className = "status status-valid";
+      $("#renew-progress-text").textContent = "2 pièces sur 2 déposées · 2 validées sur 2 — renouvellement accepté.";
+    } else if (deposited === 2){
+      global.textContent = "En cours de validation";
+      global.className = "status status-pending";
+      $("#renew-progress-text").textContent = "2 pièces sur 2 déposées · " + validated + " validée" + (validated > 1 ? "s" : "") + " sur 2 — dossier complet, validation en cours.";
+    } else {
+      global.textContent = "Pièces manquantes";
+      global.className = "status status-todo";
+      $("#renew-progress-text").textContent = deposited + " pièce" + (deposited > 1 ? "s" : "") + " sur 2 déposée" + (deposited > 1 ? "s" : "") + " — complétez votre dossier avant la date limite.";
+    }
+  }
+  function simulateDeposit(card, fileName){
+    var now = new Date();
+    var dateStr = now.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+    var timeStr = now.toLocaleTimeString("fr-FR", {hour:"numeric", minute:"2-digit"}).replace(":", " h ");
+    var ack = "REN-2026-0847-" + (card.dataset.doc === "resultats" ? "1" : "2");
+    card.dataset.state = "deposited";
+    var badge = $("[data-doc-status]", card);
+    badge.textContent = "Déposé";
+    badge.className = "status status-pending";
+    if (fileName) $("[data-doc-file]", card).textContent = fileName;
+    $("[data-doc-detail]", card).textContent = "Déposé le " + dateStr + " à " + timeStr + " · Accusé n° " + ack + " · En attente de validation par le service.";
+    updateRenewProgress();
+    showToast("Accusé de réception immédiat n° " + ack + " (simulation) — aucun courrier postal nécessaire.");
+  }
+  docCards.forEach(function(card){
+    var input = $("[data-upload-input]", card);
+    var zone = $("[data-dropzone]", card);
+    $("[data-upload-btn]", card).addEventListener("click", function(){ input.click(); });
+    input.addEventListener("change", function(){
+      if (input.files && input.files[0]) simulateDeposit(card, input.files[0].name);
+      input.value = "";
+    });
+    ["dragenter","dragover"].forEach(function(ev){
+      zone.addEventListener(ev, function(e){ e.preventDefault(); zone.classList.add("drag"); });
+    });
+    ["dragleave","drop"].forEach(function(ev){
+      zone.addEventListener(ev, function(e){ e.preventDefault(); zone.classList.remove("drag"); });
+    });
+    zone.addEventListener("drop", function(e){
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      simulateDeposit(card, f ? f.name : null);
+    });
+  });
+  updateRenewProgress();
 
   /* ---------- Notifications ---------- */
   $$(".switch").forEach(function(sw){
