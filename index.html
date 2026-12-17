@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006b3f'/%3E%3Cpath d='M32 16 8 27l24 11 24-11-24-11Zm-14 16v9c0 4 6.3 7 14 7s14-3 14-7v-9l-14 6.4L18 32Z' fill='%23ffffff'/%3E%3C/svg%3E" />
 <title>Extranet Bourses — Démonstration de refonte</title>
-<meta name="description" content="Maquette de proposition pour moderniser l’extranet des étudiants boursiers à l’étranger (SGEE) : connexion renforcée, statut des versements, renouvellement en ligne. Données 100 % fictives." />
+<meta name="description" content="Maquette de proposition pour moderniser l’extranet des bénéficiaires d’une bourse ou d’une aide à l’étranger (SGEE) : connexion renforcée, statut des versements, renouvellement en ligne. Données 100 % fictives." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Extranet Bourses — Démonstration de refonte" />
-<meta property="og:description" content="Proposition d’un étudiant boursier : authentification renforcée, paiements explicites, renouvellement en ligne sans courrier postal. Données fictives." />
+<meta property="og:description" content="Proposition d’un étudiant bénéficiaire : authentification renforcée, paiements explicites, renouvellement en ligne sans courrier postal. Données fictives." />
 <meta name="theme-color" content="#006b3f" />
 <meta name="referrer" content="no-referrer" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -124,6 +124,21 @@ button{cursor:pointer;min-height:44px}
   font-size:.92rem;margin:14px 0}
 .demo-code b{font-family:inherit;letter-spacing:.18em;font-size:1.05rem}
 .hidden{display:none!important}
+
+/* Sélecteur de profil de démonstration : Aide / Bourse */
+.profile-switch{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;
+  background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:20px}
+.profile-switch .ps-txt{min-width:0}
+.profile-switch b{display:block;font-size:.98rem}
+.profile-switch small{color:var(--muted);font-size:.85rem}
+.segmented{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex:0 0 auto}
+.profile-btn{border:none;background:transparent;color:var(--muted);font-weight:800;padding:10px 20px;border-radius:999px;min-height:44px}
+.profile-btn[aria-pressed="true"]{background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.profile-btn[aria-pressed="true"]{color:#08130c}}
+.profile-switch.dash{margin:18px 0 0}
+.allocation-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold-text);
+  border:1.5px solid var(--gold);font-weight:800;font-size:.9rem;padding:7px 14px;border-radius:999px;margin-top:10px}
+@media(max-width:520px){.profile-switch{justify-content:flex-start}.segmented{width:100%}.profile-btn{flex:1}}
 
 /* Comparaison */
 section.block{padding:44px 0 6px}
@@ -332,7 +347,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     <div class="hero">
       <div>
         <span class="eyebrow">Proposition de refonte de l’extranet étudiant</span>
-        <h1>Votre bourse, suivie <em>en toute clarté</em> — et en sécurité.</h1>
+        <h1>Votre allocation, suivie <em>en toute clarté</em> — et en sécurité.</h1>
         <p class="lede">L’extranet actuel s’ouvre avec un simple numéro d’étudiant et une date de naissance, sans chiffrement. Voici à quoi ressemblerait un espace moderne : authentification renforcée, statut de paiement explicite et lecture facile sur téléphone.</p>
         <ul class="hero-points">
           <li>
@@ -345,7 +360,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           </li>
           <li>
             <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-            <div><b>Pensé pour le téléphone</b><span>La plupart des boursiers consultent leur fiche depuis un mobile.</span></div>
+            <div><b>Pensé pour le téléphone</b><span>La plupart des bénéficiaires consultent leur fiche depuis un mobile.</span></div>
           </li>
           <li>
             <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
@@ -360,6 +375,16 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       </div>
 
       <div class="card login-card" aria-labelledby="login-title">
+        <div class="profile-switch">
+          <div class="ps-txt">
+            <b>Profil de démonstration : Aide / Bourse</b>
+            <small>Deux catégories de bénéficiaires, montants fictifs distincts. Par défaut : Aide.</small>
+          </div>
+          <div class="segmented" role="group" aria-label="Choisir le profil de démonstration">
+            <button class="profile-btn" type="button" data-profile="aide" aria-pressed="true">Aide</button>
+            <button class="profile-btn" type="button" data-profile="bourse" aria-pressed="false">Bourse</button>
+          </div>
+        </div>
         <!-- Étape 1 -->
         <div id="step-credentials">
           <h2 id="login-title">Se connecter à mon espace</h2>
@@ -428,7 +453,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     <section class="block" aria-labelledby="compare-title">
       <div class="section-head">
         <h2 id="compare-title">Ce que la refonte corrige</h2>
-        <p>Le service rendu aux boursiers reste le même — fiche, cursus, paiements. C’est l’accès et la lisibilité qui changent.</p>
+        <p>Le service rendu aux bénéficiaires reste le même — fiche, cursus, paiements — qu’ils relèvent d’une bourse ou d’une aide. C’est l’accès et la lisibilité qui changent.</p>
       </div>
       <div class="compare">
         <div class="card col old">
@@ -462,6 +487,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
               <div><b>Conçu mobile d’abord</b><span>Cartes lisibles, grands boutons, accessible au clavier et aux lecteurs d’écran.</span></div></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              <div><b>Un espace pour les deux catégories</b><span>Boursiers et bénéficiaires d’une aide partagent le même espace, chacun avec son type d’allocation, son montant et ses conditions propres — essayez le sélecteur « Profil de démonstration ».</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
               <div><b>Dépôt en ligne du renouvellement</b><span>Les deux pièces sont téléversées depuis l’espace étudiant, avec accusé de réception immédiat et suivi du dossier pièce par pièce.</span></div></li>
           </ul>
         </div>
@@ -473,8 +500,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
   <div id="view-app" class="hidden">
     <div class="dash-head">
       <div>
-        <h1>Bonjour, Awa Fall</h1>
-        <p>Étudiante fictive n° SN-2025-0847 · Licence Informatique, Lyon (France) · Année 2026/2027</p>
+        <h1 id="dash-name">Bonjour, Awa Fall</h1>
+        <p id="dash-subtitle">Étudiante fictive n° SN-2025-0847 · Licence Informatique, Lyon (France) · Année 2026/2027</p>
+        <span class="allocation-badge" id="allocation-badge">Type d’allocation : Aide</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <span class="session-note">
@@ -482,6 +510,17 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           Session de démonstration
         </span>
         <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Se déconnecter</button>
+      </div>
+    </div>
+
+    <div class="profile-switch dash">
+      <div class="ps-txt">
+        <b>Profil de démonstration : Aide / Bourse</b>
+        <small>Basculez pour comparer les deux régimes : type, montant et historique changent, le parcours reste le même.</small>
+      </div>
+      <div class="segmented" role="group" aria-label="Choisir le profil de démonstration">
+        <button class="profile-btn" type="button" data-profile="aide" aria-pressed="true">Aide</button>
+        <button class="profile-btn" type="button" data-profile="bourse" aria-pressed="false">Bourse</button>
       </div>
     </div>
 
@@ -498,21 +537,21 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     <section class="panel" id="panel-apercu" role="tabpanel" aria-labelledby="tab-apercu">
       <div class="kpis">
         <div class="card kpi hero-kpi">
-          <div class="label">Allocation mensuelle</div>
-          <div class="big">150 000 <small>FCFA · soit 228,67 €</small></div>
-          <div class="detail">Aide zone EUR · versée par virement bancaire</div>
-          <p style="margin:14px 0 0"><span class="status status-ok">Allocation active</span></p>
+          <div class="label" id="kpi-label">Aide mensuelle</div>
+          <div class="big" id="kpi-amount">125 000 <small>FCFA · soit 190,56 €</small></div>
+          <div class="detail" id="kpi-detail">Aide d’études à l’étranger · versée par virement bancaire</div>
+          <p style="margin:14px 0 0"><span class="status status-ok" id="kpi-status">Aide active</span></p>
         </div>
         <div class="card kpi">
           <div class="label">Prochain versement attendu</div>
           <div class="big" style="font-size:1.45rem">Janvier 2027</div>
-          <div class="detail">Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifiée dès l’émission.</div>
+          <div class="detail" id="next-payment-detail">Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifiée dès l’émission.</div>
           <p style="margin:12px 0 0"><span class="status status-wait">En attente de traitement</span></p>
         </div>
         <div class="card kpi">
           <div class="label">Période d’attribution</div>
-          <div class="big" style="font-size:1.45rem">2025 → 2028</div>
-          <div class="detail">Du 1<sup>er</sup> octobre 2025 au 31 juillet 2028, sous réserve de réussite et de justificatifs annuels.</div>
+          <div class="big" style="font-size:1.45rem" id="period-big">2025 → 2028</div>
+          <div class="detail" id="period-detail">Du 1er octobre 2025 au 31 juillet 2028, sous réserve de réussite et de justificatifs annuels.</div>
         </div>
       </div>
 
@@ -537,6 +576,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         </div>
         <button class="btn btn-primary btn-sm" type="button" data-goto="renouvellement" style="width:auto">Suivre mon dossier</button>
       </div>
+      <div class="notice notice-blue">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span><b>Deux catégories, un même espace :</b> les bénéficiaires d’une <b>bourse</b> et ceux d’une <b>aide</b> utilisent le même extranet, chacun voyant son type d’allocation, son montant mensuel et ses conditions propres. <span id="profile-explain">Vous consultez le profil fictif « Aide » ; basculez sur « Bourse » ci-dessus pour comparer.</span></span>
+      </div>
     </section>
 
     <!-- Général -->
@@ -545,7 +588,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         <div class="card box">
           <h3>Mon identité (fictive)</h3>
           <p class="box-sub">Ces informations sont celles transmises lors de l’attribution.</p>
-          <dl class="dl">
+          <dl class="dl" id="identity-list">
             <div><dt>Nom et prénoms</dt><dd>FALL Awa</dd></div>
             <div><dt>Numéro d’étudiant</dt><dd>SN-2025-0847</dd></div>
             <div><dt>Année de naissance</dt><dd>2004, à Thiès (Sénégal)</dd></div>
@@ -556,10 +599,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         </div>
         <div class="card box">
           <h3>Mon allocation</h3>
-          <p class="box-sub">Décision fictive n° 00000 MES/DB du 15 juillet 2025.</p>
-          <dl class="dl">
-            <div><dt>Type d’allocation</dt><dd>Aide zone EUR</dd></div>
-            <div><dt>Montant mensuel</dt><dd>150 000 FCFA (228,67 €)</dd></div>
+          <p class="box-sub" id="allocation-sub">Décision fictive n° 00000 MES/DB du 15 juillet 2025.</p>
+          <dl class="dl" id="allocation-list">
+            <div><dt>Type d’allocation</dt><dd>Aide</dd></div>
+            <div><dt>Montant mensuel</dt><dd>125 000 FCFA (190,56 €)</dd></div>
             <div><dt>État</dt><dd><span class="status status-ok">Active</span></dd></div>
             <div><dt>Début / fin</dt><dd>01/10/2025 → 31/07/2028</dd></div>
             <div><dt>Dernier traitement</dt><dd>8 décembre 2026</dd></div>
@@ -573,7 +616,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       </div>
       <div class="card box" style="margin-top:14px">
         <h3>Notifications</h3>
-        <p class="box-sub">Être prévenue au lieu de devoir vérifier le site chaque jour. (Réglages simulés : rien n’est enregistré.)</p>
+        <p class="box-sub">Recevoir une alerte au lieu de devoir vérifier le site chaque jour. (Réglages simulés : rien n’est enregistré.)</p>
         <div class="switch-row">
           <div class="txt"><b>Versement émis</b><span>E-mail dès qu’un paiement est traité par le SGEE.</span></div>
           <button class="switch" role="switch" aria-checked="true" aria-label="Notification de versement émis" data-notif="Versement émis"></button>
@@ -629,7 +672,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <h3>Résultats de l’année précédente</h3>
             <span class="status status-valid" data-doc-status>Validé</span>
           </div>
-          <p class="meta">Relevé de notes 2025/2026 — Licence Informatique, 1<sup>re</sup> année.</p>
+          <p class="meta" id="doc-resultats-meta">Relevé de notes 2025/2026 — Licence Informatique, 1re année.</p>
           <div class="file-line">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
             <span data-doc-file>releve-notes-2025-2026.pdf</span>
@@ -649,7 +692,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <h3>Certificat d’inscription</h3>
             <span class="status status-pending" data-doc-status>Déposé</span>
           </div>
-          <p class="meta">Certificat d’inscription 2026/2027 — Licence Informatique, 2<sup>e</sup> année.</p>
+          <p class="meta" id="doc-certificat-meta">Certificat d’inscription 2026/2027 — Licence Informatique, 2e année.</p>
           <div class="file-line">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
             <span data-doc-file>certificat-inscription-2026-2027.pdf</span>
@@ -676,7 +719,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       <div class="card box">
         <h3>Mon parcours</h3>
         <p class="box-sub">Historique fictif, tel qu’il serait présenté à l’étudiant et à l’administration.</p>
-        <ul class="timeline">
+        <ul class="timeline" id="timeline">
           <li class="current">
             <span class="dot" aria-hidden="true"></span>
             <b>2026/2027 — Licence Informatique, 2<sup>e</sup> année (en cours)</b>
@@ -705,7 +748,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     <section class="panel" id="panel-rib" role="tabpanel" aria-labelledby="tab-rib" hidden>
       <div class="card box">
         <h3>Coordonnées bancaires de versement</h3>
-        <p class="box-sub">Titulaire fictif : FALL Awa · Banque fictive, agence de Lyon</p>
+        <p class="box-sub" id="rib-sub">Titulaire fictif : FALL Awa · Banque fictive, agence de Lyon</p>
         <div class="iban" id="iban">FR69 •••• •••• •••• •••• •••• 472</div>
         <div class="reauth hidden" id="reauth">
           <label for="reauth-password">Ré-authentification avant affichage</label>
@@ -738,7 +781,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
   <div class="wrap footer-in">
     <div>
       <b style="color:var(--ink)">Démonstration — données fictives.</b><br>
-      Maquette de proposition réalisée par un étudiant boursier. Elle ne remplace pas le service officiel et ne collecte ni ne transmet aucune donnée : tout se joue localement dans votre navigateur, sans ressource externe.
+      Maquette de proposition réalisée par un étudiant bénéficiaire d’une aide. Elle ne remplace pas le service officiel et ne collecte ni ne transmet aucune donnée : tout se joue localement dans votre navigateur, sans ressource externe.
     </div>
     <div>
       <button class="footer-link" type="button" data-footer-link="Accessibilité">Accessibilité</button> ·
@@ -765,18 +808,78 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
   }
 
-  /* ---------- Données fictives ---------- */
-  var payments = [
-    {month:"Janv.", year:"2027", label:"Janvier 2027", date:"Traitement estimé : 5 – 10 janv. 2027", amount:150000, eur:"228,67 €", status:"waiting"},
-    {month:"Déc.",  year:"2026", label:"Décembre 2026", date:"Traité le 8 décembre 2026", amount:150000, eur:"228,67 €", status:"paid"},
-    {month:"Nov.",  year:"2026", label:"Novembre 2026", date:"Traité le 6 novembre 2026", amount:150000, eur:"228,67 €", status:"paid"},
-    {month:"Oct.",  year:"2026", label:"Octobre 2026", date:"Traité le 7 octobre 2026", amount:150000, eur:"228,67 €", status:"paid"},
-    {month:"Sept.", year:"2026", label:"Septembre 2026", date:"Pause entre deux années — reprise en octobre", amount:0, eur:"", status:"none"},
-    {month:"Août",  year:"2026", label:"Août 2026", date:"Pause estivale — allocation versée d’octobre à juillet", amount:0, eur:"", status:"none"},
-    {month:"Juil.", year:"2026", label:"Juillet 2026", date:"Traité le 8 juillet 2026", amount:150000, eur:"228,67 €", status:"paid"},
-    {month:"Juin",  year:"2026", label:"Juin 2026", date:"Traité le 5 juin 2026", amount:150000, eur:"228,67 €", status:"paid"}
-  ];
+  /* ---------- Deux profils fictifs : Aide (défaut) et Bourse ---------- */
+  var profiles = {
+    aide: {
+      type: "Aide", typeLower: "aide", firstName: "Awa", name: "Awa Fall", displayName: "FALL Awa",
+      personLabel: "étudiante fictive", id: "SN-2025-0847", ackSuffix: "0847",
+      subtitle: "Étudiante fictive n° SN-2025-0847 · Licence Informatique, Lyon (France) · Année 2026/2027",
+      amount: 125000, eur: "190,56 €",
+      kpiLabel: "Aide mensuelle", kpiDetail: "Aide d’études à l’étranger · versée par virement bancaire",
+      status: "Aide active",
+      nextDetail: "Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifiée dès l’émission.",
+      periodBig: "2025 → 2028",
+      periodDetail: "Du 1er octobre 2025 au 31 juillet 2028, sous réserve de réussite et de justificatifs annuels.",
+      birth: "2004, à Thiès (Sénégal)", cityLine: "France — Lyon",
+      establishment: "Université (fictive) — Licence Informatique",
+      decision: "Décision fictive n° 00000 MES/DB du 15 juillet 2025.",
+      startEnd: "01/10/2025 → 31/07/2028",
+      ribSub: "Titulaire fictif : FALL Awa · Banque fictive, agence de Lyon",
+      ibanMasked: "FR69 •••• •••• •••• •••• •••• 472",
+      ibanFull: "FR69 3000 4000 3200 0001 2345 472",
+      docResultatsMeta: "Relevé de notes 2025/2026 — Licence Informatique, 1re année.",
+      docCertificatMeta: "Certificat d’inscription 2026/2027 — Licence Informatique, 2e année.",
+      attestationPeriod: "du 1er octobre 2025 au 31 juillet 2028, versée par virement bancaire.",
+      timeline: [
+        {current:true, title:"2026/2027 — Licence Informatique, 2e année (en cours)", detail:"Lyon, France · Certificat d’inscription déposé en ligne le 9 décembre 2026 · Renouvellement de l’aide en cours de validation, aide maintenue"},
+        {title:"2025/2026 — Licence Informatique, 1re année", detail:"Lyon, France · Année validée · 10 versements d’aide émis (octobre à juillet, pause en août et septembre)"},
+        {title:"2025 — Attribution de l’aide", detail:"Décision fictive MES/DB du 15 juillet 2025 · Arrivée en France le 28 août 2025"},
+        {title:"2024 — Baccalauréat", detail:"Thiès, Sénégal · Série S1"}
+      ]
+    },
+    bourse: {
+      type: "Bourse", typeLower: "bourse", firstName: "Ibrahima", name: "Ibrahima Sow", displayName: "SOW Ibrahima",
+      personLabel: "étudiant fictif", id: "SN-2025-1123", ackSuffix: "1123",
+      subtitle: "Étudiant fictif n° SN-2025-1123 · Master Mathématiques appliquées, Grenoble (France) · Année 2026/2027",
+      amount: 200000, eur: "304,90 €",
+      kpiLabel: "Bourse mensuelle", kpiDetail: "Bourse d’études à l’étranger · versée par virement bancaire",
+      status: "Bourse active",
+      nextDetail: "Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifié dès l’émission.",
+      periodBig: "2025 → 2027",
+      periodDetail: "Du 1er octobre 2025 au 31 juillet 2027, sous réserve de validation de chaque année et de justificatifs annuels.",
+      birth: "2002, à Dakar (Sénégal)", cityLine: "France — Grenoble",
+      establishment: "Université (fictive) — Master Mathématiques appliquées",
+      decision: "Décision fictive n° 00000 MES/DB du 18 juillet 2025.",
+      startEnd: "01/10/2025 → 31/07/2027",
+      ribSub: "Titulaire fictif : SOW Ibrahima · Banque fictive, agence de Grenoble",
+      ibanMasked: "FR62 •••• •••• •••• •••• •••• 981",
+      ibanFull: "FR62 3000 4000 3200 0007 6543 981",
+      docResultatsMeta: "Relevé de notes 2025/2026 — Master Mathématiques appliquées, 1re année.",
+      docCertificatMeta: "Certificat d’inscription 2026/2027 — Master Mathématiques appliquées, 2e année.",
+      attestationPeriod: "du 1er octobre 2025 au 31 juillet 2027, versée par virement bancaire.",
+      timeline: [
+        {current:true, title:"2026/2027 — Master Mathématiques appliquées, 2e année (en cours)", detail:"Grenoble, France · Certificat d’inscription déposé en ligne le 9 décembre 2026 · Renouvellement de la bourse en cours de validation, bourse maintenue"},
+        {title:"2025/2026 — Master Mathématiques appliquées, 1re année", detail:"Grenoble, France · Année validée · 10 versements de bourse émis (octobre à juillet, pause en août et septembre)"},
+        {title:"2025 — Attribution de la bourse", detail:"Décision fictive MES/DB du 18 juillet 2025 · Arrivée en France le 2 septembre 2025"},
+        {title:"2020 — Baccalauréat", detail:"Dakar, Sénégal · Série S1"}
+      ]
+    }
+  };
+  var currentProfileKey = "aide";
+  function profile(){ return profiles[currentProfileKey]; }
   function fmt(n){ return n.toLocaleString("fr-FR").replace(/ | /g," ") + " FCFA"; }
+  function paymentsFor(pr){
+    return [
+      {month:"Janv.", year:"2027", label:"Janvier 2027", date:"Traitement estimé : 5 – 10 janv. 2027", amount:pr.amount, eur:pr.eur, status:"waiting"},
+      {month:"Déc.",  year:"2026", label:"Décembre 2026", date:"Traité le 8 décembre 2026", amount:pr.amount, eur:pr.eur, status:"paid"},
+      {month:"Nov.",  year:"2026", label:"Novembre 2026", date:"Traité le 6 novembre 2026", amount:pr.amount, eur:pr.eur, status:"paid"},
+      {month:"Oct.",  year:"2026", label:"Octobre 2026", date:"Traité le 7 octobre 2026", amount:pr.amount, eur:pr.eur, status:"paid"},
+      {month:"Sept.", year:"2026", label:"Septembre 2026", date:"Pause entre deux années — reprise en octobre", amount:0, eur:"", status:"none"},
+      {month:"Août",  year:"2026", label:"Août 2026", date:"Pause estivale — allocation versée d’octobre à juillet", amount:0, eur:"", status:"none"},
+      {month:"Juil.", year:"2026", label:"Juillet 2026", date:"Traité le 8 juillet 2026", amount:pr.amount, eur:pr.eur, status:"paid"},
+      {month:"Juin",  year:"2026", label:"Juin 2026", date:"Traité le 5 juin 2026", amount:pr.amount, eur:pr.eur, status:"paid"}
+    ];
+  }
   function payItem(p){
     var li = document.createElement("li");
     li.className = "pay" + (p.status === "waiting" ? " wait" : "");
@@ -793,8 +896,18 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     return li;
   }
   var allPays = $("#all-pays"), recentPays = $("#recent-pays");
-  payments.forEach(function(p){ allPays.appendChild(payItem(p)); });
-  payments.slice(0,3).forEach(function(p){ recentPays.appendChild(payItem(p)); });
+  function renderPayments(){
+    var list = paymentsFor(profile());
+    allPays.innerHTML = ""; recentPays.innerHTML = "";
+    list.forEach(function(p){ allPays.appendChild(payItem(p)); });
+    list.slice(0,3).forEach(function(p){ recentPays.appendChild(payItem(p)); });
+    var pressed = $(".chip[aria-pressed=\"true\"]");
+    var f = pressed ? pressed.dataset.filter : "all";
+    $$("#all-pays .pay").forEach(function(li){
+      li.style.display = (f === "all" || li.dataset.status === f) ? "" : "none";
+    });
+  }
+  renderPayments();
 
   /* Filtres paiements */
   $$(".chip").forEach(function(chip){
@@ -809,30 +922,35 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
   });
 
   /* ---------- Graphique ---------- */
-  var chartData = [
-    {m:"Août",  label:"Août 2026",      value:0,      note:"Pause estivale — allocation versée d’octobre à juillet (10 versements)"},
-    {m:"Sept.", label:"Septembre 2026", value:0,      note:"Pause entre deux années universitaires — reprise des versements en octobre"},
-    {m:"Oct.",  label:"Octobre 2026",   value:150000, note:"Payé — traité le 7 octobre 2026"},
-    {m:"Nov.",  label:"Novembre 2026",  value:150000, note:"Payé — traité le 6 novembre 2026"},
-    {m:"Déc.",  label:"Décembre 2026",  value:150000, note:"Payé — traité le 8 décembre 2026"},
-    {m:"Janv.", label:"Janvier 2027",   value:150000, note:"En attente — traitement estimé du 5 au 10 janvier 2027", expected:true}
-  ];
   var chart = $("#chart"), chartDetail = $("#chart-detail");
-  chartData.forEach(function(d, i){
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "bar-col";
-    btn.setAttribute("aria-pressed", i === 4 ? "true" : "false");
-    btn.setAttribute("aria-label", d.label + " : " + fmt(d.value) + ". " + d.note);
-    btn.innerHTML = '<span class="bar' + (d.expected ? " expected" : "") + '" style="height:' + (d.value ? 92 : 6) + '%"></span><span class="m">' + d.m + '</span>';
-    btn.addEventListener("click", function(){
-      $$(".bar-col", chart).forEach(function(b){ b.setAttribute("aria-pressed","false"); });
-      btn.setAttribute("aria-pressed","true");
-      chartDetail.innerHTML = "<b>" + d.label + " — " + fmt(d.value) + "</b>" + (d.value ? " (228,67 €)" : "") + "<br>" + d.note + ".";
+  function renderChart(){
+    var pr = profile();
+    var chartData = [
+      {m:"Août",  label:"Août 2026",      value:0,         note:"Pause estivale — allocation versée d’octobre à juillet (10 versements)"},
+      {m:"Sept.", label:"Septembre 2026", value:0,         note:"Pause entre deux années universitaires — reprise des versements en octobre"},
+      {m:"Oct.",  label:"Octobre 2026",   value:pr.amount, note:"Payé — traité le 7 octobre 2026"},
+      {m:"Nov.",  label:"Novembre 2026",  value:pr.amount, note:"Payé — traité le 6 novembre 2026"},
+      {m:"Déc.",  label:"Décembre 2026",  value:pr.amount, note:"Payé — traité le 8 décembre 2026"},
+      {m:"Janv.", label:"Janvier 2027",   value:pr.amount, note:"En attente — traitement estimé du 5 au 10 janvier 2027", expected:true}
+    ];
+    chart.innerHTML = "";
+    chartData.forEach(function(d, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bar-col";
+      btn.setAttribute("aria-pressed", i === 4 ? "true" : "false");
+      btn.setAttribute("aria-label", d.label + " : " + fmt(d.value) + ". " + d.note);
+      btn.innerHTML = '<span class="bar' + (d.expected ? " expected" : "") + '" style="height:' + (d.value ? 92 : 6) + '%"></span><span class="m">' + d.m + '</span>';
+      btn.addEventListener("click", function(){
+        $$(".bar-col", chart).forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        chartDetail.innerHTML = "<b>" + d.label + " — " + fmt(d.value) + "</b>" + (d.value ? " (" + pr.eur + ")" : "") + "<br>" + d.note + ".";
+      });
+      chart.appendChild(btn);
     });
-    chart.appendChild(btn);
-  });
-  chartDetail.innerHTML = "<b>Décembre 2026 — 150 000 FCFA</b> (228,67 €)<br>Payé — traité le 8 décembre 2026.";
+    chartDetail.innerHTML = "<b>Décembre 2026 — " + fmt(pr.amount) + "</b> (" + pr.eur + ")<br>Payé — traité le 8 décembre 2026.";
+  }
+  renderChart();
 
   /* ---------- Connexion simulée ---------- */
   var viewLogin = $("#view-login"), viewApp = $("#view-app");
@@ -845,7 +963,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       showToast("Onglet Renouvellement — déposez vos pièces en ligne, sans courrier postal.");
       $("#tab-" + tabName).focus({preventScroll:true});
     } else {
-      showToast("Bienvenue dans la démo, Awa (étudiante fictive).");
+      showToast("Bienvenue dans la démo, " + profile().firstName + " (" + profile().personLabel + ", profil " + profile().type + ").");
       $("#tab-apercu").focus({preventScroll:true});
     }
   }
@@ -881,7 +999,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     e.preventDefault();
     var id = $("#student-id").value.trim(), pw = $("#password").value;
     var err = $("#login-error");
-    if (id !== "SN-2025-0847" || pw !== "motdepasse-demo"){
+    if (id !== profile().id || pw !== "motdepasse-demo"){
       err.textContent = "Identifiants de démonstration uniquement : utilisez le numéro fictif et le mot de passe préremplis. Aucun compte réel n’est consulté, et dans la version réelle cette vérification se ferait côté serveur.";
       err.classList.add("show");
       return;
@@ -977,11 +1095,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
 
   /* ---------- RIB ---------- */
   var ibanEl = $("#iban"), revealBtn = $("#reveal-iban"), ibanTimer = null;
-  var IBAN_MASKED = "FR69 •••• •••• •••• •••• •••• 472";
-  var IBAN_FULL = "FR69 3000 4000 3200 0001 2345 472";
   function maskIban(){
     clearTimeout(ibanTimer);
-    ibanEl.textContent = IBAN_MASKED;
+    ibanEl.textContent = profile().ibanMasked;
     revealBtn.setAttribute("aria-pressed","false");
     revealBtn.querySelector("span").textContent = "Afficher temporairement";
     $("#reauth").classList.add("hidden");
@@ -1000,7 +1116,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     }
     $("#reauth").classList.add("hidden");
     $("#reauth-password").value = "";
-    ibanEl.textContent = IBAN_FULL;
+    ibanEl.textContent = profile().ibanFull;
     revealBtn.setAttribute("aria-pressed","true");
     revealBtn.querySelector("span").textContent = "Masquer maintenant";
     showToast("Affichage journalisé (simulation) — masquage automatique dans 15 secondes.");
@@ -1017,9 +1133,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
 
   /* ---------- Renouvellement simulé ---------- */
   var docCards = $$("[data-doc]");
-  function updateRenewProgress(){
-    var deposited = 0, validated = 0, score = 0;
-    function checkAndDeposit(card, file){
+  function checkAndDeposit(card, file){
     if (!/\.(pdf|jpe?g|png)$/i.test(file.name)){
       showToast("Format refusé : seuls les PDF, JPG et PNG sont acceptés (contrôle simulé, aucun fichier n’est envoyé).");
       return;
@@ -1030,7 +1144,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     }
     simulateDeposit(card, file.name);
   }
-  docCards.forEach(function(card){
+  function updateRenewProgress(){
+    var deposited = 0, validated = 0, score = 0;
+    docCards.forEach(function(card){
       if (card.dataset.state === "validated"){ deposited++; validated++; score += 50; }
       else if (card.dataset.state === "deposited"){ deposited++; score += 25; }
     });
@@ -1055,7 +1171,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     var now = new Date();
     var dateStr = now.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
     var timeStr = now.toLocaleTimeString("fr-FR", {hour:"numeric", minute:"2-digit"}).replace(":", " h ");
-    var ack = "REN-2026-0847-" + (card.dataset.doc === "resultats" ? "1" : "2");
+    var ack = "REN-2026-" + profile().ackSuffix + "-" + (card.dataset.doc === "resultats" ? "1" : "2");
     card.dataset.state = "deposited";
     var badge = $("[data-doc-status]", card);
     badge.textContent = "Déposé";
@@ -1101,6 +1217,82 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     });
   });
 
+  /* ---------- Bascule Aide / Bourse : tout l’espace suit le profil ---------- */
+  function dlRow(dt, dd){ return "<div><dt>" + dt + "</dt><dd>" + dd + "</dd></div>"; }
+  function resetRenewal(pr){
+    docCards.forEach(function(card){
+      var isResults = card.dataset.doc === "resultats";
+      card.dataset.state = isResults ? "validated" : "deposited";
+      var badge = $("[data-doc-status]", card);
+      badge.textContent = isResults ? "Validé" : "Déposé";
+      badge.className = "status " + (isResults ? "status-valid" : "status-pending");
+      $("[data-doc-file]", card).textContent = isResults ? "releve-notes-2025-2026.pdf" : "certificat-inscription-2026-2027.pdf";
+      $("[data-doc-detail]", card).textContent = isResults
+        ? "Déposé le 14 septembre 2026 à 10 h 24 · Accusé n° REN-2026-" + pr.ackSuffix + "-1 · Validé le 18 septembre 2026."
+        : "Déposé le 9 décembre 2026 à 9 h 07 · Accusé n° REN-2026-" + pr.ackSuffix + "-2 · En attente de validation par le SGEE (délai indicatif : 10 jours ouvrés).";
+    });
+    updateRenewProgress();
+  }
+  function renderProfile(){
+    var pr = profile();
+    $$(".profile-btn").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.dataset.profile === currentProfileKey ? "true" : "false");
+    });
+    $("#student-id").value = pr.id;
+    $("#dash-name").textContent = "Bonjour, " + pr.name;
+    $("#dash-subtitle").textContent = pr.subtitle;
+    $("#allocation-badge").textContent = "Type d’allocation : " + pr.type;
+    $("#kpi-label").textContent = pr.kpiLabel;
+    $("#kpi-amount").innerHTML = fmt(pr.amount).replace(" FCFA", "") + " <small>FCFA · soit " + pr.eur + "</small>";
+    $("#kpi-detail").textContent = pr.kpiDetail;
+    $("#kpi-status").textContent = pr.status;
+    $("#next-payment-detail").textContent = pr.nextDetail;
+    $("#period-big").textContent = pr.periodBig;
+    $("#period-detail").textContent = pr.periodDetail;
+    $("#profile-explain").textContent = "Vous consultez le profil fictif « " + pr.type + " » (" + fmt(pr.amount) + " par mois, montant fictif) ; basculez sur « " + (pr.type === "Aide" ? "Bourse" : "Aide") + " » ci-dessus pour comparer.";
+    $("#identity-list").innerHTML =
+      dlRow("Nom et prénoms", pr.displayName) +
+      dlRow("Numéro d’étudiant", pr.id) +
+      dlRow("Année de naissance", pr.birth) +
+      dlRow("Pays et ville d’études", pr.cityLine) +
+      dlRow("Établissement", pr.establishment) +
+      dlRow("Budget", "Direction des Bourses — gestion SGEE");
+    $("#allocation-sub").textContent = pr.decision;
+    $("#allocation-list").innerHTML =
+      dlRow("Type d’allocation", pr.type) +
+      dlRow("Montant mensuel", fmt(pr.amount) + " (" + pr.eur + ")") +
+      dlRow("État", '<span class="status status-ok">' + pr.status + "</span>") +
+      dlRow("Début / fin", pr.startEnd) +
+      dlRow("Dernier traitement", "8 décembre 2026") +
+      dlRow("Mode de paiement", "Virement — France");
+    $("#doc-resultats-meta").textContent = pr.docResultatsMeta;
+    $("#doc-certificat-meta").textContent = pr.docCertificatMeta;
+    $("#timeline").innerHTML = pr.timeline.map(function(item){
+      return '<li' + (item.current ? ' class="current"' : "") + '><span class="dot" aria-hidden="true"></span><b>' +
+        item.title + "</b><span>" + item.detail + "</span></li>";
+    }).join("");
+    $("#rib-sub").textContent = pr.ribSub;
+    if (typeof maskIban === "function") maskIban();
+    renderPayments();
+    renderChart();
+    resetRenewal(pr);
+  }
+  $$(".profile-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (btn.dataset.profile === currentProfileKey) return;
+      currentProfileKey = btn.dataset.profile;
+      /* Si on était à l’étape du code, revenir aux identifiants du nouveau profil */
+      $("#step-code").classList.add("hidden");
+      $("#step-credentials").classList.remove("hidden");
+      $("#code-error").classList.remove("show");
+      $("#login-error").classList.remove("show");
+      renderProfile();
+      var pr = profile();
+      showToast("Profil " + pr.type + " affiché : " + pr.name + " (" + pr.personLabel + "), " + fmt(pr.amount) + " par mois — montant fictif.");
+    });
+  });
+  renderProfile();
+
   /* ---------- Attestation téléchargeable ---------- */
   $("#download-attestation").addEventListener("click", function(){
     var text = [
@@ -1112,9 +1304,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       "ATTESTATION D’ALLOCATION (maquette)",
       "",
       "Le SGEE atteste que :",
-      "  FALL Awa (étudiante fictive n° SN-2025-0847)",
-      "bénéficie d’une allocation mensuelle de 150 000 FCFA (228,67 €),",
-      "du 1er octobre 2025 au 31 juillet 2028, versée par virement bancaire.",
+      "  " + profile().displayName + " (" + profile().personLabel + " n° " + profile().id + ")",
+      "bénéficie d’une " + profile().typeLower + " mensuelle de " + fmt(profile().amount) + " (" + profile().eur + "),",
+      profile().attestationPeriod,
       "",
       "Document généré le " + new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}) + " par la démonstration de refonte — sans valeur officielle."
     ].join("\n");
