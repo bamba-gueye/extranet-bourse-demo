@@ -292,6 +292,7 @@ section.block{padding:44px 0 6px}
 .doc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .doc-head h3{font-size:1.05rem}
 .doc .meta{color:var(--muted);font-size:.9rem;margin:0}
+.dropzone[hidden]{display:none}
 .dropzone{border:2px dashed var(--line);border-radius:14px;background:var(--surface2);padding:20px 16px;text-align:center;color:var(--muted);transition:border-color .15s,background .15s}
 .dropzone.drag{border-color:var(--green2);background:var(--green-soft)}
 .dropzone b{color:var(--ink);display:block;margin-bottom:4px}
@@ -336,9 +337,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
 .reauth label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
 .reauth .hint{color:var(--muted);font-size:.85rem;margin:8px 0 0}
 .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,80px);background:#14231b;color:#fff;font-weight:600;padding:13px 20px;border-radius:13px;
+  transform:translate(-50%,80px);visibility:hidden;opacity:0;background:#14231b;color:#fff;font-weight:600;padding:13px 20px;border-radius:13px;
   box-shadow:var(--shadow);z-index:80;transition:transform .25s ease;width:max-content;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
 </style>
 </head>
 <body>
@@ -502,7 +503,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           <h3>Avec la refonte <span class="tag tag-new">Proposition</span></h3>
           <ul>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
-              <div><b>HTTPS de bout en bout</b><span>Nom de domaine officiel du SGEE (adresse ci-dessous à titre d’exemple), certificat valide, données chiffrées en transit.</span><br><span class="url-demo">https://extranet.sgee-sn.org</span></div></li>
+              <div><b>Connexion HTTPS</b><span>Nom de domaine officiel du SGEE (adresse fictive ci-dessous, à titre d’exemple), certificat valide, données chiffrées en transit.</span><br><span class="url-demo">https://extranet.sgee.example</span></div></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
               <div><b>Mot de passe + double vérification</b><span>Code envoyé au téléphone ou à l’e-mail, verrouillage après échecs répétés.</span></div></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
@@ -687,7 +688,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         <div class="renew-progress" role="progressbar" aria-label="Progression du dossier de renouvellement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" id="renew-progressbar"><span id="renew-progress-fill" style="width:75%"></span></div>
         <p class="meta" id="renew-progress-text" style="color:var(--muted);font-size:.92rem;margin:0">2 pièces sur 2 déposées · 1 validée sur 2 — dossier complet, validation en cours.</p>
         <ul class="steps">
-          <li><b>1. Déposez vos pièces</b><span>PDF, JPG ou PNG, depuis votre téléphone ou votre ordinateur. Trompé de fichier ? Supprimez le dépôt tant qu’il n’est pas validé, puis redéposez.</span></li>
+          <li><b>1. Déposez vos pièces</b><span>PDF, JPG ou PNG, depuis votre téléphone ou votre ordinateur. Mauvais fichier ? Supprimez le dépôt tant qu’il n’est pas validé, puis redéposez.</span></li>
           <li><b>2. Accusé de réception immédiat</b><span>Un numéro de dépôt horodaté remplace l’envoi postal et son incertitude.</span></li>
           <li><b>3. Suivez la validation</b><span>Chaque pièce passe de « Déposé » à « Validé », avec notification à chaque étape.</span></li>
         </ul>
@@ -712,11 +713,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             </button>
             <p class="validated-note" data-validated-note>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-              <span>Pièce validée : elle ne peut plus être supprimée. En cas d’erreur, contactez le service — ou remplacez-la ci-dessous, ce qui rouvrira sa validation.</span>
+              <span>Pièce validée : elle est verrouillée, ni suppression ni remplacement. En cas d’erreur, contactez le service, qui seul peut rouvrir sa validation.</span>
             </p>
           </div>
           <div class="delete-confirm" data-delete-confirm hidden role="alertdialog" aria-label="Confirmer la suppression du dépôt des résultats">
-            <p><b>Supprimer le fichier déposé ? Vous pourrez en déposer un autre.</b><br><span>Le fichier et son accusé de réception seront retirés, et la pièce repassera au statut « À déposer ».</span></p>
+            <p><b>Supprimer le fichier déposé ? Vous pourrez en déposer un autre.</b><br><span>Le fichier et son accusé de réception seront retirés, et la pièce repassera au statut « À déposer ». Dans la version réelle, la suppression serait journalisée côté serveur.</span></p>
             <div class="delete-confirm-actions">
               <button class="btn btn-delete-confirm btn-sm" type="button" data-delete-confirm-btn>Oui, supprimer ce dépôt</button>
               <button class="btn btn-ghost btn-sm" type="button" data-delete-cancel-btn>Annuler</button>
@@ -749,11 +750,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             </button>
             <p class="validated-note" data-validated-note hidden>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-              <span>Pièce validée : elle ne peut plus être supprimée. En cas d’erreur, contactez le service — ou remplacez-la ci-dessous, ce qui rouvrira sa validation.</span>
+              <span>Pièce validée : elle est verrouillée, ni suppression ni remplacement. En cas d’erreur, contactez le service, qui seul peut rouvrir sa validation.</span>
             </p>
           </div>
           <div class="delete-confirm" data-delete-confirm hidden role="alertdialog" aria-label="Confirmer la suppression du dépôt du certificat d’inscription">
-            <p><b>Supprimer le fichier déposé ? Vous pourrez en déposer un autre.</b><br><span>Le fichier et son accusé de réception seront retirés, et la pièce repassera au statut « À déposer ».</span></p>
+            <p><b>Supprimer le fichier déposé ? Vous pourrez en déposer un autre.</b><br><span>Le fichier et son accusé de réception seront retirés, et la pièce repassera au statut « À déposer ». Dans la version réelle, la suppression serait journalisée côté serveur.</span></p>
             <div class="delete-confirm-actions">
               <button class="btn btn-delete-confirm btn-sm" type="button" data-delete-confirm-btn>Oui, supprimer ce dépôt</button>
               <button class="btn btn-ghost btn-sm" type="button" data-delete-cancel-btn>Annuler</button>
@@ -908,7 +909,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       nextDetail: "Fenêtre de traitement estimée : du 5 au 10 janvier 2027. Vous serez notifié dès l’émission.",
       periodBig: "2025 → 2027",
       periodDetail: "Du 1er octobre 2025 au 31 juillet 2027, sous réserve de validation de chaque année et de justificatifs annuels.",
-      birth: "2002, à Dakar (Sénégal)", cityLine: "France — Grenoble",
+      birth: "2004, à Dakar (Sénégal)", cityLine: "France — Grenoble",
       establishment: "Université (fictive) — Master Mathématiques appliquées",
       decision: "Décision fictive n° DÉMO-2025-002 MES/DB du 18 juillet 2025.",
       startEnd: "01/10/2025 → 31/07/2027", conditions: "Validation de chaque année du master + justificatifs annuels",
@@ -922,7 +923,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         {current:true, title:"2026/2027 — Master Mathématiques appliquées, 2e année (en cours)", detail:"Grenoble, France · Certificat d’inscription déposé en ligne le 9 décembre 2026 · Renouvellement de la bourse en cours de validation, bourse maintenue"},
         {title:"2025/2026 — Master Mathématiques appliquées, 1re année", detail:"Grenoble, France · Année validée · 10 versements de bourse émis (octobre à juillet, pause en août et septembre)"},
         {title:"2025 — Attribution de la bourse", detail:"Décision fictive MES/DB du 18 juillet 2025 · Arrivée en France le 2 septembre 2025"},
-        {title:"2020 — Baccalauréat", detail:"Dakar, Sénégal · Série S1"}
+        {title:"2022 — Baccalauréat", detail:"Dakar, Sénégal · Série S1"}
       ]
     }
   };
@@ -1051,6 +1052,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     selectTab($("#tab-apercu"), false);
     $$(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.dataset.filter === "all" ? "true" : "false"); });
     $$(".switch").forEach(function(sw, i){ sw.setAttribute("aria-checked", i < 2 ? "true" : "false"); });
+    currentProfileKey = "aide";
     renderProfile();
     window.scrollTo({top:0});
     showToast("Session fermée (simulation) — états de la démo réinitialisés. À bientôt.");
@@ -1065,15 +1067,34 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     this.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
     this.setAttribute("aria-pressed", show ? "true" : "false");
   });
+  var credAttempts = 0;
   $("#form-credentials").addEventListener("submit", function(e){
     e.preventDefault();
     var id = $("#student-id").value.trim(), pw = $("#password").value;
     var err = $("#login-error");
     if (id !== profile().id || pw !== "motdepasse-demo"){
-      err.textContent = "Identifiants de démonstration uniquement : utilisez le numéro fictif et le mot de passe préremplis. Aucun compte réel n’est consulté, et dans la version réelle cette vérification se ferait côté serveur.";
+      credAttempts++;
+      if (credAttempts >= 3){
+        err.textContent = "Trop de tentatives : connexion verrouillée 30 secondes, visite guidée suspendue pendant le verrouillage (simulation). Dans la version réelle, ce verrouillage et l’alerte de connexion seraient gérés côté serveur.";
+        err.classList.add("show");
+        var submitBtn = $("#form-credentials button[type=\"submit\"]");
+        submitBtn.disabled = true;
+        $("#enter-demo").disabled = true;
+        $$("[data-enter-tab]").forEach(function(b){ b.disabled = true; });
+        setTimeout(function(){
+          credAttempts = 0;
+          submitBtn.disabled = false;
+          $("#enter-demo").disabled = false;
+          $$("[data-enter-tab]").forEach(function(b){ b.disabled = false; });
+          err.classList.remove("show");
+        }, 30000);
+        return;
+      }
+      err.textContent = "Identifiants de démonstration uniquement (tentative " + credAttempts + " sur 3 avant verrouillage) : utilisez le numéro fictif et le mot de passe préremplis. Aucun compte réel n’est consulté, et dans la version réelle cette vérification se ferait côté serveur.";
       err.classList.add("show");
       return;
     }
+    credAttempts = 0;
     err.classList.remove("show");
     $("#step-credentials").classList.add("hidden");
     $("#step-code").classList.remove("hidden");
@@ -1125,7 +1146,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
           $("#enter-demo").disabled = false;
           $$("[data-enter-tab]").forEach(function(b){ b.disabled = false; });
           err.classList.remove("show");
-          codeInputs[0].focus();
+          if (!$("#step-code").classList.contains("hidden")) codeInputs[0].focus();
         }, 30000);
         return;
       }
@@ -1185,11 +1206,27 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     $("#reauth-password").focus();
   });
   $("#reauth-cancel").addEventListener("click", function(){ maskIban(); revealBtn.focus(); });
+  var reauthAttempts = 0, reauthLocked = false;
   $("#reauth-confirm").addEventListener("click", function(){
+    if (reauthLocked) return;
     if ($("#reauth-password").value !== "motdepasse-demo"){
-      showToast("Mot de passe incorrect : affichage refusé (simulation de la ré-authentification).");
+      reauthAttempts++;
+      if (reauthAttempts >= 3){
+        reauthLocked = true;
+        maskIban();
+        revealBtn.disabled = true;
+        showToast("Trop de tentatives : affichage du RIB verrouillé 30 secondes (simulation).");
+        setTimeout(function(){
+          reauthAttempts = 0;
+          reauthLocked = false;
+          revealBtn.disabled = false;
+        }, 30000);
+        return;
+      }
+      showToast("Mot de passe incorrect : affichage refusé (tentative " + reauthAttempts + " sur 3, simulation de la ré-authentification).");
       return;
     }
+    reauthAttempts = 0;
     $("#reauth").classList.add("hidden");
     $("#reauth-password").value = "";
     ibanEl.textContent = profile().ibanFull;
@@ -1222,6 +1259,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     $("[data-validated-note]", card).hidden = state !== "validated";
     $("[data-doc-actions]", card).hidden = state === "todo";
     $("[data-delete-confirm]", card).hidden = true;
+    $("[data-dropzone]", card).hidden = state === "validated";
     $("[data-dropzone-title]", card).textContent = state === "todo" ? "Déposer cette pièce" : "Remplacer cette pièce";
     $("[data-dropzone-hint]", card).textContent = state === "todo"
       ? "Aucun envoi réel : la démo ne téléverse rien. Vous pourrez supprimer ce dépôt tant qu’il n’est pas validé."
@@ -1244,7 +1282,23 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       showToast("Fichier trop volumineux : 10 Mo maximum (contrôle simulé, aucun fichier n’est envoyé).");
       return;
     }
-    simulateDeposit(card, file.name);
+    var ext = file.name.toLowerCase().match(/\.(pdf|jpe?g|png)$/)[1];
+    function signatureOk(bytes){
+      if (ext === "pdf") return bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+      if (ext === "png") return bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+      return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    }
+    function refuseContent(){
+      showToast("Contenu refusé : le fichier ne correspond pas au format annoncé. Dans la version réelle, ce contrôle et un antivirus tourneraient côté serveur.");
+    }
+    if (file.slice && file.slice(0, 8).arrayBuffer){
+      file.slice(0, 8).arrayBuffer().then(function(buf){
+        if (signatureOk(new Uint8Array(buf))) simulateDeposit(card, file.name);
+        else refuseContent();
+      }).catch(function(){ simulateDeposit(card, file.name); });
+    } else {
+      simulateDeposit(card, file.name);
+    }
   }
   function updateRenewProgress(){
     var deposited = 0, validated = 0, score = 0;
@@ -1287,7 +1341,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
   }
   function simulateDeposit(card, fileName){
     var now = new Date();
-    var dateStr = now.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+    var dateStr = "17 décembre 2026";
     var timeStr = now.toLocaleTimeString("fr-FR", {hour:"numeric", minute:"2-digit"}).replace(":", " h ");
     var version = (parseInt(card.dataset.version || "1", 10) || 1) + 1;
     card.dataset.version = version;
@@ -1318,6 +1372,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     $("[data-delete-cancel-btn]", card).addEventListener("click", function(){
       confirmBox.hidden = true;
       deleteBtn.focus();
+    });
+    confirmBox.addEventListener("keydown", function(e){
+      if (e.key === "Escape"){ confirmBox.hidden = true; deleteBtn.focus(); }
     });
     $("[data-delete-confirm-btn]", card).addEventListener("click", function(){
       if (card.dataset.state !== "deposited"){ confirmBox.hidden = true; return; }
@@ -1417,6 +1474,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     }).join("");
     $("#rib-sub").textContent = pr.ribSub;
     if (typeof maskIban === "function") maskIban();
+    $$(".switch").forEach(function(sw, i){ sw.setAttribute("aria-checked", i < 2 ? "true" : "false"); });
     renderPayments();
     renderChart();
     resetRenewal(pr);
