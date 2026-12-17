@@ -299,6 +299,27 @@ section.block{padding:44px 0 6px}
 .file-line{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;min-width:0}
 .file-line svg{flex:0 0 auto;color:var(--green)}
 .file-line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-line[hidden]{display:none}
+.btn[hidden]{display:none}
+.doc-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.doc-actions[hidden]{display:none}
+.btn-delete{background:var(--red-soft);color:var(--red);border:1.5px solid var(--red)}
+.btn-delete:hover{background:var(--red);color:#fff}
+@media(prefers-color-scheme:dark){.btn-delete:hover{color:#2a0d0d}}
+.validated-note{color:var(--muted);font-size:.88rem;margin:0;display:flex;gap:8px;align-items:flex-start}
+.validated-note[hidden]{display:none}
+.validated-note svg{flex:0 0 auto;margin-top:2px;color:var(--green)}
+.delete-confirm{border:1.5px solid var(--red);background:var(--red-soft);border-radius:14px;padding:16px}
+.delete-confirm[hidden]{display:none}
+.delete-confirm p{margin:0 0 14px;font-size:.95rem}
+.delete-confirm p span{color:var(--muted);font-size:.9rem}
+.delete-confirm-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-delete-confirm{background:#b4232a;color:#fff;border:1.5px solid #b4232a}
+.btn-delete-confirm:hover{background:#8f1b21}
+@media(max-width:520px){
+  .doc-actions .btn-delete{width:100%}
+  .delete-confirm-actions .btn{flex:1 1 100%}
+}
 .steps{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
 .steps li{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:15px}
@@ -659,14 +680,14 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
         <div class="doc-head">
           <div>
             <h3>Renouvellement 2026/2027</h3>
-            <p class="box-sub" style="margin-bottom:0">Déposez vos deux pièces directement ici, au lieu de les envoyer chaque année par courrier postal. Date limite de dépôt (fictive) : 31 décembre 2026.</p>
+            <p class="box-sub" style="margin-bottom:0">Déposez vos deux pièces directement ici, au lieu de les envoyer chaque année par courrier postal. Date limite de dépôt (fictive) : 31 décembre 2026. En cas d’erreur, vous pouvez supprimer un dépôt tant que la pièce n’est pas validée.</p>
           </div>
           <span class="status status-pending" id="renew-global-status">En cours de validation</span>
         </div>
         <div class="renew-progress" role="progressbar" aria-label="Progression du dossier de renouvellement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" id="renew-progressbar"><span id="renew-progress-fill" style="width:75%"></span></div>
         <p class="meta" id="renew-progress-text" style="color:var(--muted);font-size:.92rem;margin:0">2 pièces sur 2 déposées · 1 validée sur 2 — dossier complet, validation en cours.</p>
         <ul class="steps">
-          <li><b>1. Déposez vos pièces</b><span>PDF, JPG ou PNG, depuis votre téléphone ou votre ordinateur.</span></li>
+          <li><b>1. Déposez vos pièces</b><span>PDF, JPG ou PNG, depuis votre téléphone ou votre ordinateur. Trompé de fichier ? Supprimez le dépôt tant qu’il n’est pas validé, puis redéposez.</span></li>
           <li><b>2. Accusé de réception immédiat</b><span>Un numéro de dépôt horodaté remplace l’envoi postal et son incertitude.</span></li>
           <li><b>3. Suivez la validation</b><span>Chaque pièce passe de « Déposé » à « Validé », avec notification à chaque étape.</span></li>
         </ul>
@@ -684,11 +705,28 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <span data-doc-file>releve-notes-2025-2026.pdf</span>
           </div>
           <p class="meta" data-doc-detail>Déposé le 14 septembre 2026 à 10 h 24 · Accusé n° REN-2026-0847-1 · Validé le 18 septembre 2026.</p>
+          <div class="doc-actions" data-doc-actions>
+            <button class="btn btn-delete btn-sm" type="button" data-delete-btn hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/><path d="M10 11v6M14 11v6"/></svg>
+              Supprimer ce dépôt
+            </button>
+            <p class="validated-note" data-validated-note>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span>Pièce validée : elle ne peut plus être supprimée. En cas d’erreur, contactez le service — ou remplacez-la ci-dessous, ce qui rouvrira sa validation.</span>
+            </p>
+          </div>
+          <div class="delete-confirm" data-delete-confirm hidden role="alertdialog" aria-label="Confirmer la suppression du dépôt des résultats">
+            <p><b>Supprimer le fichier déposé ? Vous pourrez en déposer un autre.</b><br><span>Le fichier et son accusé de réception seront retirés, et la pièce repassera au statut « À déposer ».</span></p>
+            <div class="delete-confirm-actions">
+              <button class="btn btn-delete-confirm btn-sm" type="button" data-delete-confirm-btn>Oui, supprimer ce dépôt</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-delete-cancel-btn>Annuler</button>
+            </div>
+          </div>
           <div class="dropzone" data-dropzone>
-            <b>Remplacer cette pièce</b>
+            <b data-dropzone-title>Remplacer cette pièce</b>
             Glissez un fichier ici, ou
             <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-upload-btn>Choisir un fichier (simulation)</button></div>
-            <small>Aucun envoi réel : la démo ne téléverse rien. Tout remplacement rouvre la validation de la pièce.</small>
+            <small data-dropzone-hint>Aucun envoi réel : la démo ne téléverse rien. Tout remplacement rouvre la validation de la pièce.</small>
             <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-upload-input aria-label="Déposer les résultats de l’année précédente (simulation)">
           </div>
         </article>
@@ -704,11 +742,28 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
             <span data-doc-file>certificat-inscription-2026-2027.pdf</span>
           </div>
           <p class="meta" data-doc-detail>Déposé le 9 décembre 2026 à 9 h 07 · Accusé n° REN-2026-0847-2 · En attente de validation par le SGEE (délai indicatif : 10 jours ouvrés).</p>
+          <div class="doc-actions" data-doc-actions>
+            <button class="btn btn-delete btn-sm" type="button" data-delete-btn>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/><path d="M10 11v6M14 11v6"/></svg>
+              Supprimer ce dépôt
+            </button>
+            <p class="validated-note" data-validated-note hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span>Pièce validée : elle ne peut plus être supprimée. En cas d’erreur, contactez le service — ou remplacez-la ci-dessous, ce qui rouvrira sa validation.</span>
+            </p>
+          </div>
+          <div class="delete-confirm" data-delete-confirm hidden role="alertdialog" aria-label="Confirmer la suppression du dépôt du certificat d’inscription">
+            <p><b>Supprimer le fichier déposé ? Vous pourrez en déposer un autre.</b><br><span>Le fichier et son accusé de réception seront retirés, et la pièce repassera au statut « À déposer ».</span></p>
+            <div class="delete-confirm-actions">
+              <button class="btn btn-delete-confirm btn-sm" type="button" data-delete-confirm-btn>Oui, supprimer ce dépôt</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-delete-cancel-btn>Annuler</button>
+            </div>
+          </div>
           <div class="dropzone" data-dropzone>
-            <b>Remplacer cette pièce</b>
+            <b data-dropzone-title>Remplacer cette pièce</b>
             Glissez un fichier ici, ou
             <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-upload-btn>Choisir un fichier (simulation)</button></div>
-            <small>Aucun envoi réel : la démo ne téléverse rien. Tout remplacement rouvre la validation de la pièce.</small>
+            <small data-dropzone-hint>Aucun envoi réel : la démo ne téléverse rien. Tout remplacement rouvre la validation de la pièce.</small>
             <input type="file" accept=".pdf,.jpg,.jpeg,.png" hidden data-upload-input aria-label="Déposer le certificat d’inscription (simulation)">
           </div>
         </article>
@@ -1154,6 +1209,24 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
 
   /* ---------- Renouvellement simulé ---------- */
   var docCards = $$("[data-doc]");
+  /* Affiche chaque piece selon son etat : validated / deposited / todo.
+     La suppression n'existe que pour "deposited" (pas encore validee). */
+  function refreshDocUI(card){
+    var state = card.dataset.state;
+    var badge = $("[data-doc-status]", card);
+    if (state === "validated"){ badge.textContent = "Validé"; badge.className = "status status-valid"; }
+    else if (state === "deposited"){ badge.textContent = "Déposé"; badge.className = "status status-pending"; }
+    else { badge.textContent = "À déposer"; badge.className = "status status-todo"; }
+    $(".file-line", card).hidden = state === "todo";
+    $("[data-delete-btn]", card).hidden = state !== "deposited";
+    $("[data-validated-note]", card).hidden = state !== "validated";
+    $("[data-doc-actions]", card).hidden = state === "todo";
+    $("[data-delete-confirm]", card).hidden = true;
+    $("[data-dropzone-title]", card).textContent = state === "todo" ? "Déposer cette pièce" : "Remplacer cette pièce";
+    $("[data-dropzone-hint]", card).textContent = state === "todo"
+      ? "Aucun envoi réel : la démo ne téléverse rien. Vous pourrez supprimer ce dépôt tant qu’il n’est pas validé."
+      : "Aucun envoi réel : la démo ne téléverse rien. Tout remplacement rouvre la validation de la pièce.";
+  }
   function checkAndDeposit(card, file){
     if (!/\.(pdf|jpe?g|png)$/i.test(file.name)){
       showToast("Format refusé : seuls les PDF, JPG et PNG sont acceptés (contrôle simulé, aucun fichier n’est envoyé).");
@@ -1220,11 +1293,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     card.dataset.version = version;
     var ack = "REN-2026-" + profile().ackSuffix + "-" + (card.dataset.doc === "resultats" ? "1" : "2") + "-v" + version;
     card.dataset.state = "deposited";
-    var badge = $("[data-doc-status]", card);
-    badge.textContent = "Déposé";
-    badge.className = "status status-pending";
     if (fileName) $("[data-doc-file]", card).textContent = fileName;
-    $("[data-doc-detail]", card).textContent = "Déposé le " + dateStr + " à " + timeStr + " · Accusé n° " + ack + " · En attente de validation par le service.";
+    $("[data-doc-detail]", card).textContent = "Déposé le " + dateStr + " à " + timeStr + " · Accusé n° " + ack + " · En attente de validation par le service. Vous pouvez encore supprimer ce dépôt en cas d’erreur, tant qu’il n’est pas validé.";
+    refreshDocUI(card);
     updateRenewProgress();
     showToast("Accusé de réception immédiat n° " + ack + " (simulation) — aucun courrier postal nécessaire.");
   }
@@ -1235,6 +1306,28 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
     input.addEventListener("change", function(){
       if (input.files && input.files[0]) checkAndDeposit(card, input.files[0]);
       input.value = "";
+    });
+    /* Suppression d'un depot pas encore valide, avec confirmation dans la page */
+    var deleteBtn = $("[data-delete-btn]", card);
+    var confirmBox = $("[data-delete-confirm]", card);
+    deleteBtn.addEventListener("click", function(){
+      if (card.dataset.state !== "deposited") return;
+      confirmBox.hidden = false;
+      $("[data-delete-cancel-btn]", card).focus();
+    });
+    $("[data-delete-cancel-btn]", card).addEventListener("click", function(){
+      confirmBox.hidden = true;
+      deleteBtn.focus();
+    });
+    $("[data-delete-confirm-btn]", card).addEventListener("click", function(){
+      if (card.dataset.state !== "deposited"){ confirmBox.hidden = true; return; }
+      card.dataset.state = "todo";
+      $("[data-doc-file]", card).textContent = "";
+      $("[data-doc-detail]", card).textContent = "Aucune pièce déposée pour le moment — le fichier et son accusé de réception ont été retirés. Déposez la bonne pièce avant la date limite fictive du 31 décembre 2026.";
+      refreshDocUI(card);
+      updateRenewProgress();
+      showToast("Dépôt supprimé (simulation) — la pièce est repassée à « À déposer », vous pouvez en déposer une autre.");
+      $("[data-upload-btn]", card).focus();
     });
     ["dragenter","dragover"].forEach(function(ev){
       zone.addEventListener(ev, function(e){ e.preventDefault(); zone.classList.add("drag"); });
@@ -1275,13 +1368,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface
       var isResults = card.dataset.doc === "resultats";
       card.dataset.state = isResults ? "validated" : "deposited";
       card.dataset.version = "1";
-      var badge = $("[data-doc-status]", card);
-      badge.textContent = isResults ? "Validé" : "Déposé";
-      badge.className = "status " + (isResults ? "status-valid" : "status-pending");
       $("[data-doc-file]", card).textContent = isResults ? "releve-notes-2025-2026.pdf" : "certificat-inscription-2026-2027.pdf";
       $("[data-doc-detail]", card).textContent = isResults
         ? "Déposé le 14 septembre 2026 à 10 h 24 · Accusé n° REN-2026-" + pr.ackSuffix + "-1 · Validé le 18 septembre 2026."
-        : "Déposé le 9 décembre 2026 à 9 h 07 · Accusé n° REN-2026-" + pr.ackSuffix + "-2 · En attente de validation par le SGEE (délai indicatif : 10 jours ouvrés).";
+        : "Déposé le 9 décembre 2026 à 9 h 07 · Accusé n° REN-2026-" + pr.ackSuffix + "-2 · En attente de validation par le SGEE (délai indicatif : 10 jours ouvrés). Vous pouvez encore supprimer ce dépôt en cas d’erreur, tant qu’il n’est pas validé.";
+      refreshDocUI(card);
     });
     updateRenewProgress();
   }
